@@ -1,0 +1,160 @@
+Kultusministerium Baden Württemberg
+
+
+
+Hinweise zur Risikoanalyse
+
+Zur Festlegung der zu treffenden technischen und organisatorischen Daten-
+schutzmaßnahmen verfolgt die EU-DSGVO in Art. 32 einen risikobasierten
+Ansatz: Die Festlegung der technischen und organisatorischen Datenschutz-
+maßnahmen muss mittels einer Risikoanalyse erfolgen.
+Der Verantwortliche setzt hierfür unter Berücksichtigung der unterschiedlichen
+Eintrittswahrscheinlichkeit und Schwere der Risiken für die Rechte und Frei-
+heiten natürlicher Personen geeignete technische und organisatorische Maß-
+nahmen um, um ein dem Risiko angemessenes Schutzniveau zu gewährleis-
+ten. Die Risikoanalyse ist zudem Grundlage für die Entscheidung, ob eine Da-
+tenschutz-Folgenabschätzung nach Art. 35 EU-DSGVO nötig ist, diese ist
+durchzuführen, wenn sich ein hohes Risiko ergibt.
+
+Ein Risiko ist das Bestehen der Möglichkeit des Eintritts eines Ereignisses,
+welches selbst einen Schaden darstellt oder zu einem weiteren Schaden für
+eine oder mehrere natürliche Personen führen kann.
+
+Da die Identifikation von Risiken, deren Eintrittswahrscheinlichkeit usw. immer
+von der tatsächlichen Verarbeitungsweise abhängt, müssen Sie die Beurtei-
+lung im Einzelfall selbst vornehmen.
+Für die Beurteilung der Schwere eines Schadens finden Sie unten eine Ab-
+schätzung, die Sie für Ihre eigene Risikoanalyse übernehmen können.
+
+Vorgehen:
+
+1. Identifikation von Datenschutzrisiken
+Zur Identifikation der Datenschutzrisiken ist es hilfreich, zunächst tabellarisch
+darzustellen:
+      Personen, von denen personenbezogene Daten verarbeitet werden
+      Verarbeitete Datenarten bzw. Kategorien personenbezogener Daten
+Dann werden hierzu jeweils einzeln die Datenschutzrisiken identifiziert. Dabei
+helfen folgende Leitfragen:
+     Durch welche Ereignisse und durch welche Handlungen und Umstände
+       kann es zu einem Schaden kommen?
+     Welche Schäden können daraus für natürliche Personen entstehen?
+
+Beispiele von betroffenen Personen:
+     Schüler
+     Lehrkräfte
+     Hausmeister
+Beispiele von verarbeiteten Datenarten:
+     Name
+     Anschrift
+     Leistungsbeurteilungen, Noten
+     Abbildung einer Person (Foto)
+Beispiele möglicher Ereignisse / Handlungen:
+Stand: 04/2019
+                                                                                    1
+     für den Betroffenen intransparente Verarbeitung
+     unbefugte Offenlegung der und Zugang zu personenbezogenen Daten
+     unbeabsichtigte / unzulässige Übermittlung von personenbezogenen Daten
+     Verlust oder Zerstörung der personenbezogenen Daten der betroffenen Person
+     unbefugte Veränderung oder Löschung personenbezogener Daten
+     Unzulässiges Eindringen in IT-Systeme
+Beispiele möglicher Schäden:
+     Diskriminierung
+     Identitätsdiebstahl
+     Imageschäden oder Rufschädigung
+     wirtschaftliche oder gesellschaftliche Nachteile
+     Profilerstellung oder -nutzung durch Bewertung persönlicher Aspekte
+
+2. Abschätzung von Eintrittswahrscheinlichkeit und Schwere möglicher
+   Schäden
+Für jeden zuvor identifizierten möglichen Schaden und für jedes Ereignis sind
+die Eintrittswahrscheinlichkeiten und die Schwere der Folgen bei einem mögli-
+chen Eintritt abzuschätzen.
+Leitfragen:
+     Wie wahrscheinlich ist es, dass die oben identifizierten Risiken tatsäch-
+       lich eintreten können? Dies hängt wesentlich von der Art und Weise ab,
+       in der personenbezogene Daten verarbeitet werden: so ist es in der
+       Regel riskanter, wenn personenbezogene Daten in einer vom Internet
+       erreichbaren Cloud verarbeitet werden, als in einer vom Internet abge-
+       schotteten Umgebung.
+     Wie schwer ist der entstehende Schaden für die betroffene Person und
+       auch für den Verantwortlichen?
+
+Vernachlässigbar? Begrenzt? Wesentlich? Maximal?
+
+  Beispiele für eine Bewertung der Schwere des Schadens für die häu-
+  figsten Daten:
+    Datenart                                              Schwere des Schadens
+    Name, Vorname, Klasse                                 vernachlässigbar
+    Geburtsort und -Datum, Kontaktdaten (Anschrift,       begrenzt
+    Telefonnummer, Mail-Adresse usw.)
+    Noten, Leistungs- und Verhaltensbeurteilungen,        wesentlich
+    Kompetenzen, Angaben zum Verhalten, alle An-
+    gaben zur Teilnahme am Unterricht und zur
+    Schullaufbahn bzw. Lehrkräftelaufbahn
+    Daten zu Gesundheitszustand, religiöser Über-         maximal
+    zeugung oder Religionszugehörigkeit, Herkunfts-
+    land, Verkehrssprache in der Familie
+
+3. Zuordnung zu Risikoabstufungen
+Welches Risiko ergibt sich für die verarbeiteten Daten aus der Verarbeitung?
+
+Geringes Risiko, Risiko, hohes Risiko ?
+
+                                                                                   2
+Die Ermittlung des Risikos erfolgt mittels Zuordnung der Schwere des Scha-
+dens zur Eintrittswahrscheinlichkeit unter Zuhilfenahme der folgenden Matrix.
+
+
+
+
+                                        Quelle: https://www.lda.bayern.de/media/04_dsfa_praesentation_baylda_iso29134.pdf
+
+
+4. Eindämmung des Risikos, Festlegung von Datenschutzmaßnahmen
+Nachdem die Risiken im Rahmen der Verarbeitung personenbezogener Daten
+identifiziert und beurteilt sind, müssen angemessene technische und organisa-
+torische Abhilfemaßnahmen nach Art. 32 EU-DSGVO ergriffen werden, wel-
+che eine Eindämmung der Risiken bewirken:
+    die Pseudonymisierung und Verschlüsselung personenbezogener Daten
+    die Fähigkeit, die Vertraulichkeit, Integrität, Verfügbarkeit und Belastbar-
+      keit der Systeme und Dienste im Zusammenhang mit der Verarbeitung
+      auf Dauer sicherzustellen
+    die Fähigkeit, die Verfügbarkeit der personenbezogenen Daten und den
+      Zugang zu ihnen bei einem physischen oder technischen Zwischenfall
+      rasch wiederherzustellen
+    ein Verfahren zur regelmäßigen Überprüfung, Bewertung und Evaluie-
+      rung der Wirksamkeit der technischen und organisatorischen Maßnah-
+      men zur Gewährleistung der Sicherheit der Verarbeitung
+Beispiele für Abhilfemaßnahmen:
+     Pseudonymisierung (um beispielsweise die Übermittlung von Klarnamen der Schülern
+      an einen Dienstleister zu vermeiden)
+     Sperrung von Daten (um beispielsweise für die Dauer einer Aufbewahrungsfrist die per-
+      sonenbezogenen Daten von einer weiteren Verarbeitung auszuschließen)
+     Verschlüsselung (z. B. bei Datenspeicherung, dem Transport oder der Übermittlung)
+     Einführung eines Rechte- und Rollenkonzeptes
+     Zutritts- und Zugangsbeschränkungen (abgeschlossen Räume oder Schränke)
+     Protokollierfunktion (Erfassung, welche Person zu welchem Zeitpunkt welche Daten
+      eingegeben, verändert oder gelöscht hat)
+     Datensicherung (Backup)
+
+
+
+Bei jeder Verarbeitung personenbezogener Daten müssen Datenschutzmaß-
+nahmen getroffen werden. Diese werden über eine Risikoanalyse ermittelt.
+
+Die Durchführung der Risikoanalyse ist zu dokumentieren (Art. 24 Abs. 1 EU-
+DSGVO).
+                                                                                                                            3
+
+[Nachtrag, aus der Grafik auf S. 3 abgelesen (Bild, kein Text im PDF):
+ Risikomatrix "Risikobestimmung", Achsen je 1. Vernachlässigbar, 2. Begrenzt, 3. Wesentlich, 4. Maximal.
+ Zeilen = Schwere des Schadens, Spalten = Eintrittswahrscheinlichkeit 1..4:
+   4 Maximal:          Risiko | Risiko | HOCH   | HOCH
+   3 Wesentlich:       Risiko | Risiko | Risiko | HOCH
+   2 Begrenzt:         gering | Risiko | Risiko | Risiko
+   1 Vernachlässigbar: gering | gering | Risiko | Risiko
+ Legende "Risikobereiche nach DS-GVO": I Geringes Risiko (grün), II Risiko (gelb/orange), III Hohes Risiko (rot).
+ Schwere des Risikos: Vernachlässigbar = Kleine Unannehmlichkeiten; Begrenzt = Größere Unannehmlichkeiten;
+   Wesentlich = Wesentliche Folgen; Maximal = Wesentliche und/oder irreversible Folgen.
+ Eintrittswahrscheinlichkeit: Vernachlässigbar = Fast unmöglich / nicht vorstellbar; Begrenzt = Mit gewissem
+   Aufwand machbar (schwierig); Wesentlich = Mit geringem Aufwand machbar; Maximal = Einfach.]

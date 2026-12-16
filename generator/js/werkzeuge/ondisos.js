@@ -90,6 +90,8 @@
                 { id: 'archivierung', frage: 'Wann archiviert das Sekretariat eine Anmeldung?', typ: 'textarea',
                     standard: 'Bei Aufnahme: nach der Übernahme in ASV-BW. Bei Ablehnung oder Rücknahme: sobald die Entscheidung bestandskräftig ist, spätestens zu Beginn des Schuljahres, für das die Anmeldung galt.',
                     hilfe: 'Für nicht aufgenommene Bewerber nennt die VwV keine Frist; Nr. 1.5.1 verlangt Löschung, sobald die Daten nicht mehr erforderlich sind. Bitte mit der/dem DSB abstimmen.' },
+                { id: 'loeschroutine', frage: 'Gibt es einen festen Termin, an dem das Sekretariat alle Anmeldungen archiviert, den Papierkorb leert und die Benachrichtigungs-Mails löscht?', typ: 'auswahl', optionen: JA,
+                    hilfe: 'ondisos löscht nur archivierte Anmeldungen automatisch. Neue, akzeptierte und abgelehnte Anmeldungen und der Papierkorb bleiben stehen, bis jemand handelt.' },
                 { id: 'backup_rhythmus', frage: 'Wie oft werden Datenbank und Uploads gesichert?', typ: 'text', standard: 'täglich' },
                 { id: 'backup_tage', frage: 'Wie viele Tage werden Datensicherungen aufbewahrt?', typ: 'zahl', standard: '30' },
                 { id: 'audit_tage', frage: 'Wie viele Tage wird das Zugriffsprotokoll aufbewahrt?', typ: 'zahl', standard: '90',
@@ -339,7 +341,7 @@
             ...DSV.kopf('Verzeichnis von Verarbeitungstätigkeiten', 'Eintrag nach Art. 30 Abs. 1 DSGVO, gegliedert nach dem Formular des Kultusministeriums', a),
             { t: 'note', text: DSV.ENTWURF_HINWEIS + ' Der Eintrag kann in vvbw-online übernommen werden (VwV Nr. 1.8).' },
             { t: 'table', head: ['Nr.', 'Angabe', 'Inhalt'], rows: zeilen, widths: [0.6, 2.2, 7] },
-            { t: 'p', text: `Datenschutz-Folgenabschätzung: ${L('erforderlich nach VwV Nr. 1.9 – Datum und Ergebnis eintragen')}` },
+            { t: 'p', text: `Datenschutz-Folgenabschätzung: durchgeführt nach VwV Nr. 1.9 (Dokument „Datenschutz-Folgenabschätzung“), Stand ${L('Datum der Entscheidung der Schulleitung')}` },
             { t: 'p', text: `Datum der Erstellung/Änderung: ${a._stand || DSV.datum(new Date())}` },
         ];
     }
@@ -487,7 +489,9 @@
     function pruefliste(a, analyse) {
         const punkte = [];
         const avs = auftragsverarbeiter(a);
-        punkte.push('**Datenschutz-Folgenabschätzung:** Nach VwV Nr. 1.9 ist sie insbesondere bei automatisierter Verarbeitung von Daten Minderjähriger erforderlich. Mit der/dem DSB durchführen (Handreichung des KM unter „Datenschutz an Schulen“ → Hinweise) und das Ergebnis im Verzeichnis eintragen.');
+        const offeneMassnahmen = risiken(a, analyse).filter((x) => x.offen.length);
+        punkte.push('**Datenschutz-Folgenabschätzung:** Entwurf im Dokument „Folgenabschätzung“. Mit dem DSFA-Team und der/dem DSB prüfen, von der Schulleitung entscheiden lassen und das Datum im Verzeichnis eintragen (VwV Nr. 1.9).'
+            + (offeneMassnahmen.length ? ` Offene Maßnahmen dort: ${offeneMassnahmen.map((x) => x.nr).join(', ')}.` : ''));
         punkte.push('**Verzeichnis:** Eintrag in vvbw-online übernehmen oder dem schulischen Verzeichnis beifügen; vor dem ersten Anmeldezeitraum.');
         if (avs.length) punkte.push(`**Verträge:** ${DSV.aufzaehlung(avs.map((x) => x.name))} – vor Inbetriebnahme abschließen.`);
         if (a.hoster_eu === 'nein') punkte.push('**Webhoster außerhalb der EU:** nach VwV Nr. 1.14 unzulässig.');
@@ -497,7 +501,7 @@
         if (a.mail_tls !== 'ja') punkte.push('**Mailweg:** Die Benachrichtigung enthält alle Formularangaben. Transportverschlüsselung (TLS) vom Webserver bis zum Postfach mit dem Betreiber klären.');
         if (a.plattenverschluesselung !== 'ja') punkte.push('**Festplattenverschlüsselung** des Servers klären; ondisos speichert die Anmeldungen unverschlüsselt in der Datenbank.');
         if (a.virenscan === 'nein') punkte.push('**Virenscan** für Uploads einschalten (VIRUS_SCAN_ENABLED, ClamAV).');
-        punkte.push('**Löschroutine im Sekretariat:** ondisos löscht nur archivierte Anmeldungen automatisch. Anmeldungen mit Status „neu“, „akzeptiert“ oder „abgelehnt“ und der Papierkorb bleiben stehen, bis jemand sie archiviert bzw. endgültig löscht. Zum Ende des Aufnahmeverfahrens alle Anmeldungen archivieren und den Papierkorb leeren; Benachrichtigungs-Mails im Postfach löschen.');
+        if (a.loeschroutine !== 'ja') punkte.push('**Löschroutine im Sekretariat:** ondisos löscht nur archivierte Anmeldungen automatisch. Anmeldungen mit Status „neu“, „akzeptiert“ oder „abgelehnt“ und der Papierkorb bleiben stehen, bis jemand sie archiviert bzw. endgültig löscht. Zum Ende des Aufnahmeverfahrens alle Anmeldungen archivieren und den Papierkorb leeren; Benachrichtigungs-Mails im Postfach löschen.');
         punkte.push('**Archiv:** Vor dem Löschen sind Unterlagen dem zuständigen Archiv anzubieten (VwV Nr. 1.5.3, Landesarchivgesetz). Mit dem Archiv klären, ob es auf Anmeldedaten verzichtet.');
         punkte.push('**Datenschutzhinweis verlinken:** Im Feld „consent_DatenschutzOk“ jedes Formulars auf die Seite mit den Datenschutzhinweisen zur Online-Anmeldung verlinken.');
         if (!analyse) punkte.push('**Formulare nicht ausgewertet:** Die Datenkategorien entsprechen der ondisos-Standardvorlage. Für genaue Angaben die Formulare (JSON-Text aus dem Formular-Editor) hochladen.');
@@ -518,17 +522,299 @@
         return bloecke;
     }
 
+    // ---------- Datenschutz-Folgenabschätzung ----------
+
+    /** Höchste Schwere der erhobenen Daten nach den KM-Hinweisen (mindestens „begrenzt“: Anschrift und Kontakt). */
+    function datenSchwere(analyse) {
+        return Math.max(2, ...kategorien(analyse).map((k) => DSV.SCHWERE_NACH_KATEGORIE[k.id] || 1));
+    }
+
+    /**
+     * Risiken der Online-Anmeldung. Je Risiko: Wahrscheinlichkeit ohne (w0) und mit (w1) den Maßnahmen,
+     * abhängig von den Antworten. offen: Maßnahmen, die noch umzusetzen sind (dann gilt w1 erst danach).
+     */
+    function risiken(a, analyse) {
+        const s = datenSchwere(analyse);
+        const ja = (id) => a[id] === 'ja';
+        const login = a.login !== 'nein';
+        const zweiFaktorAlle = login && (a.zwei_faktor || 'alle') === 'alle';
+        const avs = auftragsverarbeiter(a);
+        const warnungen = analyse ? analyse.warnungen : [];
+        const vwv14 = warnungen.filter((w) => w.art === 'vwv-1.4');
+        const r = [];
+
+        r.push({
+            ereignis: 'Angriff aus dem Internet auf die Anmeldeseite oder die Schnittstelle zum Anmeldeserver; Abfluss von Anmeldedaten',
+            schaden: 'Offenlegung der Angaben von Bewerberinnen, Bewerbern und Familien; Identitätsmissbrauch, Diskriminierung',
+            schwere: s, w0: 3,
+            massnahmen: [
+                'Webserver speichert keine Anmeldungen, sondern reicht sie sofort weiter',
+                'Schnittstelle nur mit schulspezifischer Signatur (HMAC, Zeitstempel, Einmalwert) nutzbar',
+                ja('netzsegment') ? 'Anmeldeserver in eigenem Netzsegment, nur vom Webserver erreichbar' : 'Netzfreigaben für die Schnittstelle',
+                'Rate-Limit, CSRF-Schutz, Content-Security-Policy; regelmäßige Updates',
+            ],
+            offen: ja('netzsegment') ? [] : ['Anmeldeserver in ein eigenes Netzsegment (Verwaltungs-DMZ) stellen'],
+            w1: ja('netzsegment') ? 2 : 3,
+        });
+        r.push({
+            ereignis: 'Unbefugter Zugriff auf die Verwaltungsoberfläche (erratenes oder abgegriffenes Passwort, fremde Person im Verwaltungsnetz)',
+            schaden: 'Einsicht in alle Anmeldungen und Uploads, Veränderung oder Löschung',
+            schwere: s, w0: 3,
+            massnahmen: [
+                login ? 'Persönliche Konten, Passwörter nur als Hash' : 'Zugang nur aus dem Verwaltungsnetz',
+                zweiFaktorAlle ? 'Zwei-Faktor-Anmeldung für alle Konten' : (login && a.zwei_faktor === 'admin' ? 'Zwei-Faktor-Anmeldung für Administratoren' : ''),
+                login ? 'Sperre nach Fehlversuchen, Sitzungsende nach 60 Minuten' : '',
+                'Netzfreigaben für die Oberfläche; Zugriffsprotokoll',
+            ].filter(Boolean),
+            offen: [
+                !login ? 'Login in ondisos einschalten' : '',
+                login && !zweiFaktorAlle ? 'Zwei-Faktor-Anmeldung für alle Konten' : '',
+            ].filter(Boolean),
+            w1: !login ? 3 : (zweiFaktorAlle ? 1 : 2),
+        });
+        r.push({
+            ereignis: 'Offenlegung über die Benachrichtigungs-E-Mail (unverschlüsselter Mailweg, falsche Empfängeradresse, Postfach mit vielen Zugriffsberechtigten)',
+            schaden: 'Formularangaben gelangen an Unbefugte',
+            schwere: s, w0: 3,
+            massnahmen: [
+                ja('mail_tls') ? 'Transportverschlüsselung (TLS) bis zum Postfach' : '',
+                'Empfänger nur ein Funktionspostfach der Schule; Uploads und Unterschrift nicht in der E-Mail',
+                'Bewerberinnen und Bewerber erhalten keine E-Mail mit ihren Daten (PDF-Download statt Mail)',
+                'Mails werden gelöscht, sobald die Anmeldung archiviert ist',
+            ].filter(Boolean),
+            offen: ja('mail_tls') ? [] : ['Transportverschlüsselung des Mailwegs vom Webserver bis zum Postfach sicherstellen'],
+            w1: ja('mail_tls') ? 2 : 3,
+        });
+        r.push({
+            ereignis: avs.length ? 'Zugriff durch Beschäftigte von Betreibern oder Dienstleistern' : 'Zugriff durch Administratoren des Servers über ihre Aufgabe hinaus',
+            schaden: 'Einsicht in Anmeldungen ohne dienstlichen Anlass',
+            schwere: s, w0: 2,
+            massnahmen: [
+                avs.length ? `Auftragsverarbeitungsverträge mit Weisungsbindung (${DSV.aufzaehlung(avs.map((x) => x.name))})` : 'Administration nur durch benannte Personen der Schule',
+                'Datenbank nicht von außen erreichbar; Zugriffe über die Oberfläche werden protokolliert',
+            ],
+            offen: [],
+            w1: avs.length ? 2 : 1,
+        });
+        r.push({
+            ereignis: 'Verlust oder Diebstahl von Festplatten oder Datensicherungen',
+            schaden: 'Offenlegung aller gespeicherten Anmeldungen',
+            schwere: s, w0: 2,
+            massnahmen: [
+                a.server_standort ? 'Server in gesichertem Raum (siehe TOM)' : 'Zutrittsschutz des Serverraums (siehe TOM)',
+                ja('plattenverschluesselung') ? 'Festplattenverschlüsselung' : '',
+                ja('backup_verschluesselt') ? 'Verschlüsselte Datensicherungen' : '',
+                `Datensicherungen nur ${tage(a, 'backup_tage', 30)} Tage aufbewahrt`,
+            ].filter(Boolean),
+            offen: [
+                ja('plattenverschluesselung') ? '' : 'Festplatten des Servers verschlüsseln',
+                ja('backup_verschluesselt') ? '' : 'Datensicherungen verschlüsselt ablegen',
+            ].filter(Boolean),
+            w1: ja('plattenverschluesselung') && ja('backup_verschluesselt') ? 1 : 2,
+        });
+        r.push({
+            ereignis: 'Daten werden länger gespeichert als nötig (Anmeldungen nicht archiviert, Papierkorb nicht geleert, Benachrichtigungs-Mails und Ausdrucke aufbewahrt)',
+            schaden: 'Unzulässige Speicherung; größere Menge an Daten bei einem späteren Vorfall',
+            schwere: s, w0: 3,
+            massnahmen: [
+                `ondisos löscht archivierte Anmeldungen nach ${tage(a, 'auto_expunge_tage', 90)} Tagen automatisch samt Uploads`,
+                'Festgelegter Archivierungszeitpunkt (siehe Verzeichnis Nr. 6)',
+                ja('loeschroutine') ? 'Fester Termin im Jahresplan: Anmeldungen archivieren, Papierkorb leeren, Mails löschen' : '',
+            ].filter(Boolean),
+            offen: ja('loeschroutine') ? [] : ['Löschroutine im Sekretariat zum Ende des Aufnahmeverfahrens: alle Anmeldungen archivieren, Papierkorb leeren, Mails löschen (Termin im Jahresplan)'],
+            w1: 2,
+        });
+        r.push({
+            ereignis: 'Ausfall oder Fehler während des Anmeldezeitraums; Anmeldungen gehen verloren',
+            schaden: 'Nachteile im Aufnahmeverfahren (Frist versäumt)',
+            schwere: 2, w0: 2,
+            massnahmen: [
+                'Ist der Anmeldeserver nicht erreichbar, erhält die Person eine Fehlermeldung statt einer scheinbaren Bestätigung',
+                `Datensicherung ${a.backup_rhythmus || 'regelmäßig'}`,
+                a.papier_alternative !== 'nein' ? 'Anmeldung auf Papier weiterhin möglich' : '',
+            ].filter(Boolean),
+            offen: [],
+            w1: 1,
+        });
+        if (hatKategorie(analyse, 'datei') || !analyse) {
+            r.push({
+                ereignis: 'Schadsoftware in hochgeladenen Dateien gelangt auf Verwaltungsrechner',
+                schaden: 'Kompromittierung des Verwaltungsnetzes mit weiteren Schülerdaten',
+                schwere: 3, w0: 3,
+                massnahmen: [
+                    'Nur zugelassene Dateiformate, Prüfung des tatsächlichen Dateityps',
+                    ja('virenscan') || a.virenscan === undefined ? 'Virenscan (ClamAV) beim Hochladen' : '',
+                    'Uploads nur über die angemeldete Oberfläche abrufbar',
+                ].filter(Boolean),
+                offen: a.virenscan === 'nein' ? ['Virenscan für Uploads einschalten'] : [],
+                w1: a.virenscan === 'nein' ? 3 : 2,
+            });
+        }
+        if (vwv14.length) {
+            r.push({
+                ereignis: `Erhebung von Angaben, die vor der Aufnahme nicht erhoben werden dürfen (${[...new Set(vwv14.map((w) => w.feld))].join(', ')}; VwV Nr. 1.4)`,
+                schaden: 'Unrechtmäßige Verarbeitung besonderer Kategorien; Gefahr der Diskriminierung im Aufnahmeverfahren',
+                schwere: 4, w0: 4,
+                massnahmen: [],
+                offen: ['Felder aus den Anmeldeformularen entfernen und erst mit dem Aufnahmebogen nach der Zusage erheben'],
+                w1: 1,
+            });
+        }
+        if (warnungen.some((w) => w.art === 'art22')) {
+            r.push({
+                ereignis: 'Die berechnete Rangfolge oder Note ersetzt faktisch die Einzelfallentscheidung',
+                schaden: 'Ablehnung ohne Prüfung des Einzelfalls (Art. 22 DSGVO)',
+                schwere: 3, w0: 3,
+                massnahmen: ['Rangfolge dient nur der Vorsortierung; Hinweis im Datenschutzhinweis'],
+                offen: ['Ablauf festlegen: Aufnahmeentscheidung trifft eine Person nach Prüfung jeder Anmeldung'],
+                w1: 1,
+            });
+        }
+        if (a.nominatim === 'ja') {
+            r.push({
+                ereignis: 'Übermittlung von Anschriften an OpenStreetMap (Vereinigtes Königreich) beim Excel-Export',
+                schaden: 'Anschrift bei einem Dritten außerhalb der EU',
+                schwere: 2, w0: 3,
+                massnahmen: ['Nur Straße, Hausnummer, PLZ und Ort, ohne Namen', 'Angemessenheitsbeschluss der EU-Kommission für das Vereinigte Königreich'],
+                offen: [],
+                w1: 2,
+            });
+        }
+        r.push({
+            ereignis: 'Betroffene wissen nicht, was mit ihren Daten geschieht',
+            schaden: 'Rechte können nicht wahrgenommen werden',
+            schwere: 2, w0: 2,
+            massnahmen: ['Datenschutzhinweis nach Art. 13 vor dem Absenden, Bestätigung im Formular', 'Pflicht- und freiwillige Angaben gekennzeichnet'],
+            offen: warnungen.some((w) => w.art === 'hinweis-fehlt') ? ['Datenschutzhinweis in allen Formularen verlinken (Feld consent_DatenschutzOk)'] : [],
+            w1: 1,
+        });
+
+        return r.map((x, i) => ({ ...x, nr: 'R' + (i + 1), r0: DSV.risiko(x.schwere, x.w0), r1: DSV.risiko(x.schwere, x.w1) }));
+    }
+
+    function dsfa(a, analyse) {
+        const liste = risiken(a, analyse);
+        const avs = auftragsverarbeiter(a);
+        const kats = kategorien(analyse);
+        const art9 = kats.filter((k) => k.art9 || k.nachAufnahme);
+        const offen = liste.filter((x) => x.offen.length);
+        const hochNachher = liste.filter((x) => x.r1 === 3);
+        const hochOhneOffene = liste.filter((x) => x.r1 === 3 && !x.offen.length);
+        const st = (n) => `${n} ${DSV.STUFEN[n]}`;
+
+        const bloecke = [
+            ...DSV.kopf('Datenschutz-Folgenabschätzung', 'Online-Anmeldung mit ondisos – nach Art. 35 DSGVO und VwV Nr. 1.9, gegliedert nach der Handreichung des Kultusministeriums', a),
+            { t: 'note', text: DSV.ENTWURF_HINWEIS + ' Die Bewertung ist ein begründeter Vorschlag aus Ihren Angaben; das DSFA-Team prüft und ändert sie. Die Folgenabschätzung verantwortet die Schule, nicht die/der Datenschutzbeauftragte.' },
+
+            { t: 'h2', text: '1. Erforderlichkeit (Schwellwertanalyse)' },
+            { t: 'p', text: 'Eine Datenschutz-Folgenabschätzung ist durchzuführen, weil' },
+            { t: 'ul', items: [
+                'die Schule personenbezogene Daten Minderjähriger automatisiert verarbeitet (VwV Nr. 1.9),',
+                'die Anmeldung über das Internet angenommen wird und die Daten über die Aufnahme in die Schule entscheiden,',
+                art9.length ? `das Formular Angaben enthält, die die KM-Hinweise der höchsten Schwere zuordnen (${DSV.aufzaehlung(art9.map((k) => k.name))}),` : '',
+                liste.some((x) => /Rangfolge/.test(x.ereignis)) ? 'das Formular aus den Angaben eine Rangfolge berechnet (systematische Bewertung persönlicher Aspekte),' : '',
+                'die Verarbeitung neben der Schule weitere Systeme und ggf. Dienstleister einbezieht.',
+            ].filter(Boolean) },
+
+            { t: 'h2', text: '2. DSFA-Team und Beteiligte' },
+            { t: 'table', head: ['Rolle', 'Person / Stelle'], widths: [4, 6], rows: [
+                ['Verantwortlich (Schulleitung)', a.schulleitung || L('Name')],
+                ['Datenschutzbeauftragte/r (berät, Art. 35 Abs. 2 DSGVO)', a.dsb_name || L('Name')],
+                ['Fachprozess Aufnahme (Sekretariat, Abteilungsleitungen)', L('Namen')],
+                ['Technik (Netzwerkbetreuung, Betreiber des Servers)', L('Namen')],
+                ...avs.map((x) => [`Auftragsverarbeiter (${DSV.aufzaehlung(x.aufgaben.slice(0, 1))})`, x.name]),
+                ['Personalrat (das Zugriffsprotokoll erfasst Beschäftigtendaten)', L('beteiligt am …')],
+                ['Standpunkt der Betroffenen (Art. 35 Abs. 9 DSGVO), z. B. Elternbeirat, Schülermitverantwortung', L('angehört am … / nicht angehört, weil …')],
+            ] },
+
+            { t: 'h2', text: '3. Systematische Beschreibung der Verarbeitung' },
+            { t: 'p', text: '**Zweck:** Entgegennahme und Bearbeitung von Anmeldungen für die Bildungsgänge der Schule, Vorbereitung der Aufnahmeentscheidung, Übernahme der Daten Aufgenommener in ASV-BW.' },
+            { t: 'p', text: `**Rechtsgrundlage:** ${DSV.RECHTSGRUNDLAGE_SCHULE}.` },
+            { t: 'p', text: `**Betroffene:** ${betroffene(analyse)}.` },
+            { t: 'p', text: '**Daten** (Schwere nach KM-Hinweisen):' },
+            { t: 'table', head: ['Datenkategorie', 'Schwere'], widths: [7, 3],
+                rows: kats.map((k) => [k.name, st(DSV.SCHWERE_NACH_KATEGORIE[k.id] || 1)]) },
+            { t: 'p', text: '**Ablauf:**' },
+            { t: 'ul', items: [
+                `Die Person füllt das Formular auf der Homepage aus (${a.frontend_art === 'wordpress' ? 'WordPress-Plugin' : 'ondisos-Frontend'}); Übertragung per HTTPS.`,
+                'Der Webserver prüft die Eingaben und leitet sie signiert an den Anmeldeserver weiter; er speichert sie nicht.',
+                `Der Anmeldeserver (${a.backend_betreiber === 'schule' ? 'betrieben von der Schule' : 'betrieben von ' + (avs.find((x) => /ondisos-Servers/.test(x.aufgaben.join())) || { name: L('Betreiber') }).name}) speichert Anmeldung und Uploads in der Datenbank.`,
+                'Das Sekretariat erhält eine Benachrichtigungs-E-Mail; die Person erhält eine Bestätigung als PDF-Download.',
+                'Berechtigte Personen sichten die Anmeldungen in der Verwaltungsoberfläche, setzen den Status und exportieren Aufgenommene per Excel nach ASV-BW.',
+                `Nach Abschluss wird archiviert; ondisos löscht archivierte Anmeldungen nach ${tage(a, 'auto_expunge_tage', 90)} Tagen.`,
+            ] },
+            { t: 'p', text: 'Empfänger, Löschfristen und Maßnahmen im Einzelnen: Verzeichnis von Verarbeitungstätigkeiten und Dokument „Technische und organisatorische Maßnahmen“.' },
+
+            { t: 'h2', text: '4. Notwendigkeit und Verhältnismäßigkeit' },
+            { t: 'ul', items: [
+                '**Erforderlichkeit:** Die Schule muss Anmeldungen entgegennehmen und über die Aufnahme entscheiden (§ 1 SchG). Die Online-Anmeldung ersetzt den Papierbogen und vermeidet Abschreibfehler; ' + (a.papier_alternative !== 'nein' ? 'die Anmeldung auf Papier bleibt möglich, niemand ist auf das Online-Verfahren angewiesen.' : 'eine Papier-Alternative gibt es nicht; das ist zu begründen.'),
+                '**Datenminimierung:** ' + (liste.some((x) => /VwV Nr\. 1\.4/.test(x.ereignis))
+                    ? 'Noch nicht erfüllt: Das Formular erhebt Angaben, die erst nach der Aufnahme zulässig sind (siehe R' + (liste.findIndex((x) => /VwV Nr\. 1\.4/.test(x.ereignis)) + 1) + ').'
+                    : analyse
+                        ? 'Das Formular enthält nur Angaben, die für die Aufnahmeentscheidung gebraucht werden; Religion und Verkehrssprache werden erst nach der Aufnahme erhoben.'
+                        : `Religion und Verkehrssprache dürfen erst nach der Aufnahme erhoben werden (VwV Nr. 1.4). ${L('Formulare daraufhin prüfen oder im Generator hochladen')}`),
+                '**Zweckbindung:** Verwendung nur für das Aufnahmeverfahren und die Schulverwaltung; keine Auswertung für andere Zwecke, kein Tracking.',
+                `**Speicherbegrenzung:** Automatische Löschung archivierter Anmeldungen nach ${tage(a, 'auto_expunge_tage', 90)} Tagen, Datensicherungen ${tage(a, 'backup_tage', 30)} Tage.`,
+                '**Transparenz und Betroffenenrechte:** Datenschutzhinweis nach Art. 13 vor dem Absenden; Auskunft, Berichtigung und Löschung über das Sekretariat.',
+                avs.length ? `**Auftragsverarbeitung:** Verträge nach Art. 28 DSGVO mit ${DSV.aufzaehlung(avs.map((x) => x.name))}; Verarbeitung nur in der EU.` : '**Auftragsverarbeitung:** keine, die Schule betreibt alle Komponenten selbst.',
+            ] },
+
+            { t: 'h2', text: '5. Risikoquellen' },
+            { t: 'ul', items: [
+                'Angreifer aus dem Internet (die Anmeldeseite ist öffentlich erreichbar)',
+                'Unbefugte Personen in der Schule oder im Verwaltungsnetz',
+                avs.length ? 'Beschäftigte von Betreibern und Dienstleistern' : 'Administratoren des Servers',
+                'Fehlbedienung (falscher Empfänger, unterlassene Löschung)',
+                'Technische Störungen und Schadsoftware',
+            ] },
+
+            { t: 'h2', text: '6. Risikobeurteilung' },
+            { t: 'p', text: 'Schwere und Eintrittswahrscheinlichkeit in den Stufen 1 (vernachlässigbar) bis 4 (maximal); Risikobereich nach der Matrix im Anhang. „Vorher“ ohne, „nachher“ mit den Maßnahmen aus Abschnitt 7.' },
+            { t: 'table', head: ['Nr.', 'Ereignis und möglicher Schaden', 'Schwere', 'Wahrsch. vorher', 'Risiko vorher', 'Wahrsch. nachher', 'Restrisiko'],
+                widths: [0.7, 5.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+                rows: liste.map((x) => [x.nr, `**${x.ereignis}**\n${x.schaden}`, String(x.schwere), String(x.w0), DSV.RISIKO_NAME[x.r0], String(x.w1) + (x.offen.length ? ' *' : ''), DSV.RISIKO_NAME[x.r1] + (x.offen.length ? ' *' : '')]) },
+            ...(offen.length ? [{ t: 'small', text: '* gilt erst, wenn die offenen Maßnahmen aus Abschnitt 7 umgesetzt sind.' }] : []),
+
+            { t: 'h2', text: '7. Abhilfemaßnahmen' },
+            { t: 'table', head: ['Nr.', 'Umgesetzt', 'Noch umzusetzen (verantwortlich, bis)'], widths: [0.7, 5, 4.3],
+                rows: liste.map((x) => [x.nr, x.massnahmen.length ? x.massnahmen.map((m) => '• ' + m).join('\n') : '–',
+                    x.offen.length ? x.offen.map((m) => `• ${m} (${L('wer, bis wann')})`).join('\n') : '–']) },
+
+            { t: 'h2', text: '8. Restrisiken und Ergebnis' },
+        ];
+
+        if (hochOhneOffene.length) {
+            bloecke.push({ t: 'p', text: `**Ergebnis:** Auch mit den Maßnahmen bleibt ein hohes Risiko (${hochOhneOffene.map((x) => x.nr).join(', ')}). Vor Beginn der Verarbeitung ist der Landesbeauftragte für den Datenschutz zu konsultieren (Art. 36 DSGVO).` });
+        } else if (hochNachher.length || offen.length) {
+            bloecke.push({ t: 'p', text: `**Ergebnis:** Mit den umgesetzten und den noch offenen Maßnahmen verbleibt kein hohes Risiko. Die Online-Anmeldung darf erst in Betrieb gehen, wenn die offenen Maßnahmen umgesetzt sind${hochNachher.length ? ` – insbesondere ${hochNachher.map((x) => x.nr).join(', ')}, sonst bleibt ein hohes Risiko und die Aufsichtsbehörde ist zu konsultieren (Art. 36 DSGVO)` : ''}.` });
+        } else {
+            bloecke.push({ t: 'p', text: '**Ergebnis:** Mit den umgesetzten Maßnahmen verbleibt kein hohes Risiko. Eine Konsultation der Aufsichtsbehörde nach Art. 36 DSGVO ist nicht erforderlich.' });
+        }
+        bloecke.push(
+            { t: 'p', text: `Verbleibende Risiken: ${liste.filter((x) => x.r1 === 2).map((x) => x.nr).join(', ') || 'keine'} im Bereich „Risiko“, ${liste.filter((x) => x.r1 === 1).map((x) => x.nr).join(', ') || 'keine'} gering. Die Schule trägt diese Restrisiken.` },
+            { t: 'p', text: `**Stellungnahme der/des Datenschutzbeauftragten:** ${L('Stellungnahme, Datum')}` },
+            { t: 'p', text: `**Entscheidung der Schulleitung:** ${L('Die Verarbeitung wird wie beschrieben durchgeführt / nach Umsetzung der Maßnahmen durchgeführt / nicht durchgeführt')}` },
+            { t: 'p', text: '\n\n______________________________          ______________________________\nOrt, Datum                                              Schulleitung' },
+            { t: 'p', text: '**Überprüfung:** vor jedem Anmeldezeitraum sowie bei wesentlichen Änderungen (neue Formularfelder, neuer Betreiber, größere Updates).' },
+            { t: 'h2', text: 'Anhang: Methode der Risikobewertung' },
+            ...DSV.risikoMethodeBloecke(),
+        );
+        return bloecke;
+    }
+
     DSV.registriere({
         id: 'ondisos',
         name: 'ondisos – Online-Schulanmeldung',
         formulare: true,
         fragen,
         auftragsverarbeiter,
+        risiken,
         dokumente: (a, analyse) => [
             { id: 'vvt', titel: 'Verzeichnis von Verarbeitungstätigkeiten', datei: 'ondisos-VVT', bloecke: vvt(a, analyse) },
             { id: 'art13', titel: 'Datenschutzhinweise zur Online-Anmeldung', datei: 'ondisos-Datenschutzhinweise', bloecke: hinweisArt13(a, analyse) },
             { id: 'homepage', titel: 'Baustein Homepage-Datenschutzerklärung', datei: 'ondisos-Homepage-Baustein', bloecke: homepageBaustein(a, analyse) },
             { id: 'tom', titel: 'Technische und organisatorische Maßnahmen', datei: 'ondisos-TOM', bloecke: tomDokument(a, analyse) },
+            { id: 'dsfa', titel: 'Folgenabschätzung', datei: 'ondisos-DSFA', bloecke: dsfa(a, analyse) },
             { id: 'avv', titel: 'Auftragsverarbeitung', datei: 'ondisos-Auftragsverarbeitung', bloecke: avvDokument(a, analyse) },
             { id: 'pruefliste', titel: 'Prüfliste', datei: 'ondisos-Pruefliste', bloecke: pruefliste(a, analyse) },
         ],

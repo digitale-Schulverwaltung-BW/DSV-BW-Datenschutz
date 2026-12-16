@@ -154,3 +154,48 @@ test('Alle Dokumente lassen sich als docx erzeugen', () => {
 test('Beschwerderecht nennt die aktuelle Anschrift des LfDI', () => {
     assert.match(text(dok({}, null, 'art13')), /Heilbronner Straße 35, 70191 Stuttgart/);
 });
+
+const SICHER = {
+    backend_betreiber: 'schule', website_betreiber: 'schule', mail_betreiber: 'schule', login: 'ja', zwei_faktor: 'alle',
+    netzsegment: 'ja', mail_tls: 'ja', plattenverschluesselung: 'ja', backup_verschluesselt: 'ja', virenscan: 'ja', loeschroutine: 'ja',
+};
+
+test('Risikomatrix entspricht den KM-Hinweisen zur Risikoanalyse', () => {
+    assert.equal(DSV.risiko(1, 1), 1);
+    assert.equal(DSV.risiko(2, 1), 1);
+    assert.equal(DSV.risiko(2, 2), 2);
+    assert.equal(DSV.risiko(3, 4), 3);
+    assert.equal(DSV.risiko(4, 3), 3);
+    assert.equal(DSV.risiko(4, 2), 2);
+});
+
+test('Religion im Formular ergibt ein hohes Risiko mit offener Maßnahme', () => {
+    const analyse = DSV.analysiereFormulare([{ bezeichnung: 'GS', json: survey([{ type: 'checkbox', name: 'consent_DatenschutzOk' }, { type: 'dropdown', name: 'Religion' }]) }]);
+    const r = ondisos.risiken(SICHER, analyse).find((x) => /VwV Nr\. 1\.4/.test(x.ereignis));
+    assert.equal(r.r0, 3);
+    assert.equal(r.offen.length, 1);
+});
+
+test('Religion im Formular hebt die Schwere aller Vertraulichkeitsrisiken auf maximal', () => {
+    const analyse = DSV.analysiereFormulare([{ bezeichnung: 'GS', json: survey([{ type: 'dropdown', name: 'Religion' }]) }]);
+    assert.equal(ondisos.risiken(SICHER, analyse)[0].schwere, 4);
+});
+
+test('Ohne Login bleibt der Zugriff auf die Oberfläche ein offenes Risiko', () => {
+    const r = ondisos.risiken({ ...SICHER, login: 'nein' }, null)[1];
+    assert.equal(r.w1, 3);
+    assert.match(r.offen.join(), /Login/);
+});
+
+test('Gut abgesicherter Betrieb braucht keine Konsultation der Aufsichtsbehörde', () => {
+    const t = text(dok(SICHER, null, 'dsfa'));
+    assert.match(t, /Konsultation der Aufsichtsbehörde nach Art\. 36 DSGVO ist nicht erforderlich/);
+});
+
+test('Offene Maßnahmen verschieben die Inbetriebnahme', () => {
+    assert.match(text(dok({ ...SICHER, mail_tls: 'nein' }, null, 'dsfa')), /erst in Betrieb gehen, wenn die offenen Maßnahmen umgesetzt sind/);
+});
+
+test('DSFA enthält die Risikomatrix als Anhang', () => {
+    assert.match(text(dok(SICHER, null, 'dsfa')), /Anhang: Methode der Risikobewertung/);
+});

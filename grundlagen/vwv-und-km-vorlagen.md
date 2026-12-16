@@ -102,3 +102,30 @@ Datenkategorien (Nr. 4) und Anlagen 2/3 zu füllen.
 Beispiel HHS (https://www.hhs.karlsruhe.de/anmeldung-online-datenschutz/): nennt § 115 SchG i. V. m. SchulStatDVV,
 §§ 7, 11, 2 Abs. 2 LDSG (alte Zählung) und die VwV; es fehlen DSGVO-Artikel, Speicherdauer, Empfänger, Rechte,
 DSB und Beschwerderecht.
+
+## Datenschutz-Folgenabschätzung (DSFA)
+
+Quellen (it.kultus-bw.de → Datenschutz an Schulen → Hinweise, Textauszüge in [../quellen/km-bw/](../quellen/km-bw/)):
+„Handreichung für die Durchführung einer DSFA“ (07/2017), „Hinweise zur DSFA nach Art. 35 und 36“ (07/2017),
+„Hinweise zur Risikoanalyse“ (04/2019). Alle vor dem LDSG 2018; keine Schwellwert-Checkliste, keine Beispiel-DSFA.
+
+- Erforderlich nach VwV Nr. 1.9 insbesondere bei automatisierter Verarbeitung von Daten Minderjähriger; laut Hinweisen
+  immer bei systematischer Bewertung persönlicher Aspekte (Beispiel dort: Leistungsbeurteilung), umfangreicher
+  Verarbeitung besonderer Kategorien und Überwachung öffentlicher Bereiche.
+- Verantwortlich ist die Schule, „nicht der bDSB“; die/der DSB berät (Art. 35 Abs. 2). Team interdisziplinär,
+  ggf. mit Auftragsverarbeiter; Standpunkt der Betroffenen bzw. des Personalrats ggf. einholen (Art. 35 Abs. 9).
+- Schriftlich; Bericht nach Art. 35 Abs. 7 plus Restrisiken und Entscheidung. Kein festes Überprüfungsintervall,
+  sondern bei Änderungen („iterativer Prozess“).
+- Hohes Restrisiko → Konsultation der Aufsichtsbehörde vor Beginn (Art. 36).
+
+Methode (Hinweise zur Risikoanalyse): Schwere und Eintrittswahrscheinlichkeit je vier Stufen
+(vernachlässigbar, begrenzt, wesentlich, maximal). Schwere vorbelegt nach Datenart: Name/Klasse vernachlässigbar;
+Geburtsdaten, Kontaktdaten begrenzt; Noten, Leistungs- und Verhaltensdaten wesentlich; Gesundheit, Religion,
+Herkunftsland, Verkehrssprache maximal. Matrix (Zeile Schwere, Spalte Wahrscheinlichkeit 1–4):
+
+| Schwere | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 4 maximal | Risiko | Risiko | hoch | hoch |
+| 3 wesentlich | Risiko | Risiko | Risiko | hoch |
+| 2 begrenzt | gering | Risiko | Risiko | Risiko |
+| 1 vernachlässigbar | gering | gering | Risiko | Risiko |

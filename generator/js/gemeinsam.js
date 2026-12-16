@@ -85,6 +85,48 @@
         { t: 'small', text: `${DSV.wert(a, 'schule_name', 'Name der Schule')} · Stand ${a._stand || DSV.datum(new Date())}` },
     ];
 
+    // ---------- Risikobewertung nach „Hinweise zur Risikoanalyse“ des KM (04/2019) ----------
+    // Stufen 1–4 für Schwere und Eintrittswahrscheinlichkeit; Matrix aus der Grafik S. 3 (nach BayLDA/ISO 29134).
+
+    DSV.STUFEN = ['', 'vernachlässigbar', 'begrenzt', 'wesentlich', 'maximal'];
+    DSV.SCHWERE_TEXT = ['', 'kleine Unannehmlichkeiten', 'größere Unannehmlichkeiten', 'wesentliche Folgen', 'wesentliche und/oder irreversible Folgen'];
+    DSV.WAHRSCHEINLICHKEIT_TEXT = ['', 'fast unmöglich', 'mit gewissem Aufwand machbar', 'mit geringem Aufwand machbar', 'einfach'];
+    DSV.RISIKO_NAME = ['', 'gering', 'Risiko', 'hoch'];
+
+    // MATRIX[schwere][wahrscheinlichkeit] → 1 gering, 2 Risiko, 3 hoch
+    const MATRIX = [
+        [],
+        [0, 1, 1, 2, 2],
+        [0, 1, 2, 2, 2],
+        [0, 2, 2, 2, 3],
+        [0, 2, 2, 3, 3],
+    ];
+
+    /** Risikostufe (1 gering, 2 Risiko, 3 hoch) aus Schwere und Eintrittswahrscheinlichkeit (je 1–4). */
+    DSV.risiko = (schwere, wahrscheinlichkeit) => {
+        const s = Math.min(4, Math.max(1, schwere));
+        const w = Math.min(4, Math.max(1, wahrscheinlichkeit));
+        return MATRIX[s][w];
+    };
+
+    /** Schwere nach Datenart, wie sie die KM-Hinweise vorbelegen. */
+    DSV.SCHWERE_NACH_KATEGORIE = {
+        religion: 4, gesundheit: 4, sprache: 4, herkunft: 4,
+        leistung: 3, beruf: 3, sorgerecht: 3, datei: 3,
+        anschrift: 2, kontakt: 2, erziehungsberechtigte: 2, betrieb: 2, unterschrift: 2, freitext: 2,
+        person: 1, bildungsgang: 1, einwilligung: 1, zeitpunkt: 1,
+    };
+
+    /** Methode als Dokumentblöcke (Anhang jeder DSFA). */
+    DSV.risikoMethodeBloecke = () => [
+        { t: 'p', text: 'Die Bewertung folgt den „Hinweisen zur Risikoanalyse“ des Kultusministeriums (Stand 04/2019): Für jedes Ereignis werden die Schwere des möglichen Schadens und die Eintrittswahrscheinlichkeit in vier Stufen geschätzt und über die Matrix einem Risikobereich zugeordnet. Die Schwere richtet sich nach der Datenart, wie sie die Hinweise vorbelegen (z. B. Name: vernachlässigbar; Anschrift, Kontaktdaten: begrenzt; Noten und Leistungsdaten: wesentlich; Religionszugehörigkeit, Herkunftsland, Verkehrssprache, Gesundheit: maximal).' },
+        { t: 'table', head: ['Stufe', 'Schwere des Schadens', 'Eintrittswahrscheinlichkeit'], widths: [2, 4, 4],
+            rows: [1, 2, 3, 4].map((i) => [`${i} ${DSV.STUFEN[i]}`, DSV.SCHWERE_TEXT[i], DSV.WAHRSCHEINLICHKEIT_TEXT[i]]) },
+        { t: 'table', head: ['Schwere \\ Wahrscheinlichkeit', '1', '2', '3', '4'], widths: [3, 1.5, 1.5, 1.5, 1.5],
+            rows: [4, 3, 2, 1].map((s) => [`${s} ${DSV.STUFEN[s]}`, ...[1, 2, 3, 4].map((w) => DSV.RISIKO_NAME[DSV.risiko(s, w)])]) },
+        { t: 'p', text: 'Bleibt nach den Maßnahmen ein hohes Risiko, muss die Schule vor Beginn der Verarbeitung die Aufsichtsbehörde konsultieren (Art. 36 DSGVO, VwV Nr. 1.9).' },
+    ];
+
     DSV.ENTWURF_HINWEIS = 'Entwurf, erzeugt mit DSV-BW-Datenschutz. Gelb markierte Stellen ergänzen, orange Hinweise vor Gebrauch '
         + 'löschen. Die Schulleitung verantwortet den Inhalt; bitte mit der/dem Datenschutzbeauftragten abstimmen.';
 })(typeof window !== 'undefined' ? window : globalThis);

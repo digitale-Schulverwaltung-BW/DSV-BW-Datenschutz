@@ -15,6 +15,7 @@ fragt Schule, Datenschutzbeauftragte/n, Betriebsmodell und Einstellungen ab; dar
 | Baustein Homepage-Datenschutzerklärung | Abschnitt für die allgemeine Datenschutzerklärung (KM-Muster) |
 | Technische und organisatorische Maßnahmen | Anlage zum Verzeichnis (Nr. 7) und Anlage 2 zu Auftragsverarbeitungsverträgen |
 | Auftragsverarbeitung | Welche Verträge nötig sind, mit welcher KM-Vorlage, und was in Nr. 1, 2, 4 und die Anlagen gehört |
+| Folgenabschätzung | DSFA nach Art. 35 DSGVO und VwV Nr. 1.9: Schwellwert, Team, Beschreibung, Verhältnismäßigkeit, Risiken mit Matrix der KM-Hinweise zur Risikoanalyse, Maßnahmen, Restrisiko und Entscheidung |
 | Prüfliste | Offene Punkte: Folgenabschätzung, Löschroutine, Hinweise zu den Formularfeldern |
 
 - Gelb markierte Stellen fehlen noch; orange Absätze sind Hinweise an die Schule und vor Gebrauch zu löschen.
