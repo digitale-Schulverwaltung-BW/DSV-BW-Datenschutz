@@ -41,8 +41,8 @@ VertretungsFlow-Repository.
   Zeiten). Kürzel anderer Lehrkräfte werden gelesen, nicht gespeichert.
 - **WordPress** (Standardbetrieb): Login über WordPress, React-Oberfläche per Shortcode, REST-Proxy zum Backend mit
   Shared Secret und Nutzerdaten in Headern.
-- **unpkg.com**: React/ReactDOM werden bei jedem Aufruf vom CDN geladen, ohne SRI
-  (`wordpress-plugin/includes/class-shortcode.php:40-54`) → IP-Adresse der Lehrkraft an Dritte.
+- **Keine Drittanbieter-Ressourcen** nach v1.1.0: React/ReactDOM stecken im Vite-Bundle des Plugins (Commit d012574).
+  In v1.1.0 lud das Plugin sie zusätzlich bei jedem Aufruf von unpkg.com, ohne SRI → IP-Adresse der Lehrkraft an Dritte.
 - **E-Mail (SMTP)**: Benachrichtigungen an Abteilungsleitungen (optional), Planung, Admins bei Einreichung mit
   **Name und Grund im Klartext** (z. B. „Privat“), Zeitraum, Link; Rückfragen mit Volltext; keine Anhänge,
   keine Begründung. TLS je nach Port (465/587; Port 25 ohne TLS möglich).
@@ -78,5 +78,5 @@ VertretungsFlow-Repository.
   der Generator fragt die Version ab (v1.1.0 noch mit „Krank“).
 - Personalrat: Leistungs- und Verhaltenskontrolle technisch möglich → Mitbestimmung (LPVG), Dienstvereinbarung.
 - DSFA: mögliche Verhaltenskontrolle + schulweite Einsicht + Mailversand → Folgenabschätzung empfehlenswert.
-- Code-Befunde v1.1.0 (unpkg, Rollen ohne Abteilungsbezug, Grund in Mails, Logs, CSRF) gehören als Hinweise in die
+- Code-Befunde v1.1.0 (Rollen ohne Abteilungsbezug, Grund in Mails, Logs, CSRF) gehören als Hinweise in die
   Prüfliste; Behebung im VertretungsFlow-Repository.

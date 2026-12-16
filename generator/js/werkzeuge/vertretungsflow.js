@@ -10,7 +10,7 @@
 
     const JA = [{ wert: 'ja', text: 'Ja' }, { wert: 'nein', text: 'Nein' }];
     const JA_UNBEKANNT = [...JA, { wert: 'unbekannt', text: 'Weiß nicht' }];
-    const VERSION = 'v1.1.0';            // Stand der Code-Befunde (unpkg, Rollen, Logs)
+    const VERSION = 'v1.1.0';            // Stand der Code-Befunde (Rollen, Mails, Logs)
 
     const fragen = [
         {
@@ -66,10 +66,10 @@
             fragen: [
                 { id: 'vf_version', frage: 'Welche Version von VertretungsFlow ist installiert?', typ: 'auswahl', standard: 'aktuell',
                     optionen: [
-                        { wert: 'aktuell', text: 'Neuer als v1.1.0 (ohne Grund „Krank“)' },
-                        { wert: 'alt', text: 'v1.1.0 oder älter (mit Grund „Krank“)' },
+                        { wert: 'aktuell', text: 'Neuer als v1.1.0 (ohne Grund „Krank“, ohne unpkg.com)' },
+                        { wert: 'alt', text: 'v1.1.0 oder älter (mit Grund „Krank“, lädt von unpkg.com)' },
                     ],
-                    hilfe: 'VertretungsFlow ist für geplante Abwesenheiten da; Krankmeldungen laufen über den Dienstweg. Nach v1.1.0 gibt es den Grund „Krank“ (ein Gesundheitsdatum, Art. 9 DSGVO) nicht mehr.' },
+                    hilfe: 'VertretungsFlow ist für geplante Abwesenheiten da; Krankmeldungen laufen über den Dienstweg. Nach v1.1.0 gibt es den Grund „Krank“ (ein Gesundheitsdatum, Art. 9 DSGVO) nicht mehr, und das Plugin lädt keine Programmteile mehr von unpkg.com.' },
                 { id: 'atteste_erlaubt', frage: 'Dürfen Anhänge ärztliche Bescheinigungen enthalten?', typ: 'auswahl', optionen: JA, standard: 'nein',
                     hilfe: 'Anhänge sind bei jedem Grund möglich. Atteste gehören in die Personalakte, nicht in VertretungsFlow.' },
                 { id: 'rollen_personen', frage: 'Wer hat welche Rolle?', typ: 'textarea',
@@ -106,7 +106,10 @@
 
     const ja = (a, id) => a[id] === 'ja';
     /** Ältere Versionen bieten den Grund „Krank“ noch an. */
-    const krank = (a) => a.vf_version === 'alt';
+    const alt = (a) => a.vf_version === 'alt';
+    const krank = alt;
+    /** v1.1.0 lädt React/ReactDOM von unpkg.com (IP-Adresse an Dritte). */
+    const unpkg = alt;
     const gesundheit = (a) => krank(a) || ja(a, 'atteste_erlaubt');
 
     function auftragsverarbeiter(a) {
@@ -158,7 +161,7 @@
         ];
         for (const av of auftragsverarbeiter(a)) z.push([`Auftragsverarbeiter: ${av.name}`, DSV.aufzaehlung(av.aufgaben) + '.']);
         z.push(['Untis GmbH (WebUntis)', 'Keine Übermittlung von Abwesenheiten: VertretungsFlow liest nur den Stundenplan der Lehrkraft aus WebUntis.']);
-        z.push(['unpkg.com (Content-Delivery-Netz)', `Beim Aufruf von VertretungsFlow lädt der Browser Programmbibliotheken von unpkg.com; dabei wird die IP-Adresse der Lehrkraft übertragen (${VERSION}).`]);
+        if (unpkg(a)) z.push(['unpkg.com (Content-Delivery-Netz)', `Beim Aufruf von VertretungsFlow lädt der Browser Programmbibliotheken von unpkg.com; dabei wird die IP-Adresse der Lehrkraft übertragen (${VERSION}).`]);
         z.push(['Weitere Empfänger', 'Keine.']);
         return z;
     }
@@ -176,7 +179,9 @@
             ['3', 'Kategorien betroffener Personen und personenbezogener Daten',
                 `**Betroffene:** ${BETROFFENE}.\n\n` + datenkategorien(a).map(([k, d]) => `**${k}:** ${d}`).join('\n\n')],
             ['4', 'Kategorien von Empfängern', empfaenger(a).map(([w, t]) => `**${w}:** ${t}`).join('\n\n')],
-            ['5', 'Übermittlung in Drittländer', `${L('Standort der Server von unpkg.com prüfen (Content-Delivery-Netz, ggf. außerhalb der EU)')}. Sonst keine.`],
+            ['5', 'Übermittlung in Drittländer', unpkg(a)
+                ? `${L('Standort der Server von unpkg.com prüfen (Content-Delivery-Netz, ggf. außerhalb der EU); entfällt mit Update')}. Sonst keine.`
+                : 'Keine.' + (a.website_betreiber === 'dienstleister' && a.hoster_eu !== 'ja' ? ' ' + L('Serverstandort des Webhosters prüfen') : '')],
             ['6', 'Löschfristen', loeschfristen(a).map(([w, f]) => `**${w}:** ${f}`).join('\n\n')],
             ['7', 'Technische und organisatorische Maßnahmen (Art. 32 DSGVO)', 'Ausführlich in der Anlage „Technische und organisatorische Maßnahmen“. Kurzfassung: Anmeldung über WordPress, Rollen mit abgestuften Rechten, signierte Verbindung zwischen WordPress und Server, verschlüsselte Übertragung (HTTPS), automatische Löschung, Datensicherung.'],
             ['8.1', 'Rechtmäßigkeit, Treu und Glauben, Transparenz', 'Rechtsgrundlage siehe Nr. 2. Die Beschäftigten werden mit dem Datenschutzhinweis für Beschäftigte informiert; ' + (a.personalrat === 'ja' ? 'Dienstvereinbarung mit dem Personalrat.' : L('Beteiligung des Personalrats'))],
@@ -221,7 +226,7 @@
                 `Schulleitung, Vertretungsplanung${a.abteilungsleitung_rolle !== 'nein' ? ' und Abteilungsleitungen' : ''}: alle Meldungen der Schule mit Grund und Zeitraum.`,
                 'Benachrichtigungen per E-Mail mit Ihrem Namen, dem Grund und dem Zeitraum gehen an die Vertretungsplanung und die Schulleitung' + (a.abteilungsleitung_rolle !== 'nein' ? ', ggf. an die Abteilungsleitungen' : '') + '.',
                 ...avs.map((x) => `${x.name} (Auftragsverarbeiter): ${DSV.aufzaehlung(x.aufgaben)}.`),
-                'Beim Aufruf lädt Ihr Browser Programmbibliotheken vom Dienst unpkg.com; dieser erhält dabei Ihre IP-Adresse.',
+                ...(unpkg(a) ? ['Beim Aufruf lädt Ihr Browser Programmbibliotheken vom Dienst unpkg.com; dieser erhält dabei Ihre IP-Adresse.'] : []),
             ] },
             { t: 'h2', text: '6. Speicherdauer' },
             { t: 'p', text: `Abwesenheiten werden ${tage(a, 'loeschfrist_tage', 90)} Tage nach ihrem Ende automatisch gelöscht, mit allen Nachrichten und Anhängen. Anhänge werden schon gelöscht, sobald die Vertretung eingetragen ist. Aus Datensicherungen verschwinden die Daten nach höchstens ${tage(a, 'backup_tage', 30)} Tagen.` },
@@ -378,14 +383,14 @@
                 offen: ['Kollegium informieren; Software-Änderung: Hinweis an Freitext- und Upload-Feldern'],
                 w1: ja(a, 'atteste_erlaubt') ? 3 : 2,
             },
-            {
+            ...(unpkg(a) ? [{
                 ereignis: 'Übertragung der IP-Adresse an unpkg.com beim Laden der Programmbibliotheken',
                 schaden: 'Dritter erfährt, wann eine Lehrkraft VertretungsFlow nutzt',
                 schwere: 2, w0: 4,
                 massnahmen: [],
-                offen: ['Software-Änderung: Bibliotheken lokal ausliefern (Plugin-Bundle)'],
+                offen: ['Update einspielen: neuere Versionen liefern alle Programmteile selbst aus'],
                 w1: 1,
-            },
+            }] : []),
             {
                 ereignis: 'Verlust oder Diebstahl von Festplatten oder Datensicherungen',
                 schaden: 'Offenlegung aller gespeicherten Abwesenheiten',
@@ -449,7 +454,7 @@
                 '**Transparenz:** Datenschutzhinweis für Beschäftigte.',
             ] },
             { t: 'h2', text: '5. Risikoquellen' },
-            { t: 'ul', items: ['Angreifer aus dem Netz', 'Unbefugte Personen mit fremden Zugangsdaten', 'Berechtigte mit zu weiten Rechten', 'Dienstleister und Drittanbieter (Webhoster, Mail, unpkg.com)', 'Fehlbedienung und zu lange Aufbewahrung'] },
+            { t: 'ul', items: ['Angreifer aus dem Netz', 'Unbefugte Personen mit fremden Zugangsdaten', 'Berechtigte mit zu weiten Rechten', unpkg(a) ? 'Dienstleister und Drittanbieter (Webhoster, Mail, unpkg.com)' : 'Dienstleister (Webhoster, Mail)', 'Fehlbedienung und zu lange Aufbewahrung'] },
             ...DSV.dsfaRisikoBloecke(liste, 'jährlich zum Schuljahresbeginn sowie bei Updates von VertretungsFlow, neuen Rollen oder neuem Betreiber'),
         ];
     }
@@ -461,7 +466,7 @@
             `**Personalrat:** ${a.personalrat === 'ja' ? 'Dienstvereinbarung liegt vor.' : 'Vor Inbetriebnahme beteiligen (Mitbestimmung bei technischen Einrichtungen zur Verhaltens- und Leistungskontrolle, LPVG); Dienstvereinbarung mit Zweck, Rollen, Auswertungsverbot und Löschfrist.'}`,
             '**Datenschutz-Folgenabschätzung:** Entwurf im Dokument „Folgenabschätzung“ mit DSFA-Team, DSB und Personalrat prüfen und von der Schulleitung entscheiden lassen.' + (offen.length ? ` Offene Maßnahmen: ${offen.map((x) => x.nr).join(', ')}.` : ''),
             krank(a)
-                ? '**Update:** Die installierte Version bietet noch den Grund „Krank“ an (Gesundheitsdatum, schulweit für Leitungsrollen sichtbar, in den E-Mails). Auf eine Version nach v1.1.0 aktualisieren; bis dahin per Dienstanweisung untersagen.'
+                ? '**Update:** Die installierte Version bietet noch den Grund „Krank“ an (Gesundheitsdatum, schulweit für Leitungsrollen sichtbar, in den E-Mails) und lädt Programmteile von unpkg.com (IP-Adresse an Dritte). Auf eine Version nach v1.1.0 aktualisieren; bis dahin „Krank“ per Dienstanweisung untersagen.'
                 : '**Kollegium informieren:** Krankmeldungen laufen weiter über den Dienstweg, nicht über VertretungsFlow. Ältere Einträge mit „Krank“ (aus v1.1.0) verschwinden mit der automatischen Löschung.',
             '**Datenschutzhinweis für Beschäftigte** veröffentlichen.',
             avs.length ? `**Verträge:** ${DSV.aufzaehlung(avs.map((x) => x.name))} – vor Inbetriebnahme abschließen.` : '',
@@ -473,7 +478,6 @@
             a.benutzer_bereinigung !== 'ja' ? '**Benutzerkonten** ausgeschiedener Lehrkräfte regelmäßig löschen; VertretungsFlow tut das nicht selbst.' : '',
         ].filter(Boolean);
         const software = [
-            'React und ReactDOM werden von unpkg.com geladen (IP-Übertragung an Dritte, ohne Integritätsprüfung): lokal ausliefern.',
             'Leitungsrollen sehen alle Abwesenheiten der Schule: Sicht der Abteilungsleitung auf die eigene Abteilung beschränken.',
             'Der Grund (z. B. „Privat“) steht in den Benachrichtigungs-Mails: nur Link verschicken oder Grund weglassen.',
             'Hinweis an Freitext- und Upload-Feldern: keine Gesundheitsangaben, keine Atteste.',

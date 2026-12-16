@@ -65,9 +65,16 @@ test('Alte Version mit „Krank“ und schulweiter Sicht bleibt ohne Software-Ä
     assert.ok(sicht.offen.length);
 });
 
-test('unpkg.com erscheint als Empfänger und in der Prüfliste', () => {
-    assert.match(text(SICHER, 'vvt'), /unpkg\.com/);
-    assert.match(text(SICHER, 'pruefliste'), /unpkg\.com/);
+test('Aktuelle Version: kein unpkg.com, keine Drittlandübermittlung', () => {
+    for (const id of ['vvt', 'art13', 'dsfa', 'pruefliste']) assert.doesNotMatch(text(SICHER, id), /unpkg/, id);
+    assert.match(text(SICHER, 'vvt'), /Übermittlung in Drittländer \| Keine\./);
+});
+
+test('v1.1.0: unpkg.com als Empfänger, Risiko und Update-Punkt', () => {
+    const alt = { ...SICHER, vf_version: 'alt' };
+    assert.match(text(alt, 'vvt'), /unpkg\.com \(Content-Delivery-Netz\)/);
+    assert.ok(vf.risiken(alt).some((x) => /unpkg/.test(x.ereignis)));
+    assert.match(text(alt, 'pruefliste'), /Update:.*unpkg\.com/);
 });
 
 test('Ohne Personalrat steht die Beteiligung in der Prüfliste', () => {
