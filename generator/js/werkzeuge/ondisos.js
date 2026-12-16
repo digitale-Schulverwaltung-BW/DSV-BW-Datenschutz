@@ -112,52 +112,15 @@
 
     /** Liste der Auftragsverarbeiter, zusammengefasst nach Stelle. */
     function auftragsverarbeiter(a) {
-        const liste = [];
-        const hinzu = (schluessel, name, anschrift, vorlage, aufgabe, umfang) => {
-            let e = liste.find((x) => x.schluessel === schluessel);
-            if (!e) {
-                e = { schluessel, name, anschrift, vorlage, aufgaben: [], umfang: [] };
-                liste.push(e);
-            }
-            e.aufgaben.push(aufgabe);
-            e.umfang.push(umfang);
-        };
-        const traeger = () => [W(a, 'traeger_name', 'Schulträger'), W(a, 'traeger_anschrift', 'Anschrift des Schulträgers')];
-
-        const BACKEND = 'Betrieb des ondisos-Servers (Webanwendung, Datenbank, hochgeladene Dateien, Datensicherung, Updates)';
-        const BACKEND_UMFANG = 'speichert alle Anmeldedaten und Uploads bis zur Löschung';
-        if (a.backend_betreiber === 'schultraeger') hinzu('traeger', ...traeger(), 'km-schultraeger', BACKEND, BACKEND_UMFANG);
-        if (a.backend_betreiber === 'medienzentrum') {
-            hinzu('backend', W(a, 'backend_name', 'Name des Betreibers'), W(a, 'backend_anschrift', 'Anschrift des Betreibers'), 'km-schultraeger', BACKEND, BACKEND_UMFANG);
-        }
-        if (a.backend_betreiber === 'dienstleister') {
-            hinzu('backend', W(a, 'backend_name', 'Name des Betreibers'), W(a, 'backend_anschrift', 'Anschrift des Betreibers'), 'km-adv', BACKEND, BACKEND_UMFANG);
-        }
-
-        const WEB = `Betrieb des Webservers mit dem Anmeldeformular (${a.frontend_art === 'wordpress' ? 'WordPress-Plugin' : 'ondisos-Frontend'})`;
-        const WEB_UMFANG = 'Formulardaten und Uploads durchlaufen den Server bei der Übermittlung, werden dort aber nicht gespeichert; Zugriffsprotokolle mit IP-Adressen';
-        if (a.website_betreiber === 'schultraeger') hinzu('traeger', ...traeger(), 'km-schultraeger', WEB, WEB_UMFANG);
-        if (a.website_betreiber === 'dienstleister') {
-            hinzu('hoster', W(a, 'hoster_name', 'Name des Webhosters'), W(a, 'hoster_anschrift', 'Anschrift des Webhosters'), 'km-adv', WEB, WEB_UMFANG);
-        }
-
-        const MAIL = 'Zustellung der Benachrichtigungs-E-Mails an die Schule';
-        const MAIL_UMFANG = 'E-Mails mit allen Formularangaben (ohne Uploads und Unterschrift) bis zur Zustellung bzw. Löschung im Postfach';
-        const mail = a.mail_betreiber === 'webserver' ? a.website_betreiber : a.mail_betreiber;
-        if (mail === 'schultraeger') hinzu('traeger', ...traeger(), 'km-schultraeger', MAIL, MAIL_UMFANG);
-        if (mail === 'dienstleister') {
-            if (a.mail_betreiber === 'webserver') {
-                hinzu('hoster', W(a, 'hoster_name', 'Name des Webhosters'), W(a, 'hoster_anschrift', 'Anschrift des Webhosters'), 'km-adv', MAIL, MAIL_UMFANG);
-            } else {
-                hinzu('mail', W(a, 'mail_anbieter', 'E-Mail-Anbieter'), '', 'km-adv', MAIL, MAIL_UMFANG);
-            }
-        }
-
-        if (a.fernwartung === 'ja') {
-            hinzu('wartung', W(a, 'fernwartung_name', 'Wartungsdienstleister'), '', 'km-adv',
-                'Fernwartung des ondisos-Servers', 'möglicher Zugriff auf alle gespeicherten Daten während der Wartung');
-        }
-        return liste;
+        return DSV.standardAuftragsverarbeiter(a, {
+            backend: 'Betrieb des ondisos-Servers (Webanwendung, Datenbank, hochgeladene Dateien, Datensicherung, Updates)',
+            backendUmfang: 'speichert alle Anmeldedaten und Uploads bis zur Löschung',
+            web: `Betrieb des Webservers mit dem Anmeldeformular (${a.frontend_art === 'wordpress' ? 'WordPress-Plugin' : 'ondisos-Frontend'})`,
+            webUmfang: 'Formulardaten und Uploads durchlaufen den Server bei der Übermittlung, werden dort aber nicht gespeichert; Zugriffsprotokolle mit IP-Adressen',
+            mail: 'Zustellung der Benachrichtigungs-E-Mails an die Schule',
+            mailUmfang: 'E-Mails mit allen Formularangaben (ohne Uploads und Unterschrift) bis zur Zustellung bzw. Löschung im Postfach',
+            wartung: 'Fernwartung des ondisos-Servers',
+        });
     }
 
     /** Datenkategorien aus Formularanalyse oder Standardannahme. */
@@ -175,10 +138,7 @@
         'Beschäftigte der Schule mit Zugang zu ondisos (Benutzerkonten, Zugriffsprotokoll)',
     ]);
 
-    const tage = (a, id, standard) => {
-        const v = parseInt(a[id], 10);
-        return Number.isFinite(v) ? v : standard;
-    };
+    const tage = DSV.tage;
 
     // ---------- Textbausteine ----------
 
@@ -424,66 +384,34 @@
     }
 
     function avvDokument(a, analyse) {
-        const avs = auftragsverarbeiter(a);
         const kats = kategorien(analyse);
-        const bloecke = [
-            ...DSV.kopf('Auftragsverarbeitung: Prüfergebnis und Ausfüllhilfe', 'Online-Anmeldung mit ondisos', a),
-            { t: 'note', text: DSV.ENTWURF_HINWEIS },
-        ];
-        if (!avs.length) {
-            bloecke.push({ t: 'p', text: 'Nach Ihren Angaben betreibt die Schule Anmeldeserver, Webserver und Mailserver selbst, und kein Dienstleister hat Wartungszugang. Für ondisos ist daher **kein Auftragsverarbeitungsvertrag** erforderlich.' });
-            bloecke.push({ t: 'p', text: 'Betreut der Schulträger das Verwaltungsnetz, auf dem der Server steht, prüfen Sie, ob der bestehende Vertrag mit dem Schulträger („Bereitstellung des Verwaltungs- und Lehrernetzes sowie dazugehöriger Software“) die Wartung dieses Servers abdeckt.' });
-            return bloecke;
-        }
-
-        bloecke.push({ t: 'p', text: `Für ondisos ist mit ${avs.length === 1 ? 'folgender Stelle' : 'folgenden Stellen'} ein Vertrag nach Art. 28 DSGVO zu schließen (VwV Nr. 1.14). Die Schule bleibt Verantwortliche.` });
-        bloecke.push({ t: 'table', head: ['Auftragsverarbeiter', 'Aufgabe', 'Vorlage'], widths: [3, 5, 3],
-            rows: avs.map((x) => [x.name, DSV.aufzaehlung(x.aufgaben), x.vorlage === 'km-schultraeger' ? 'KM-Muster Schule–Schulträger (2025)' : 'KM-Vorlage ADV (2021)']) });
-
-        bloecke.push({ t: 'h2', text: 'Vorlagen' });
-        bloecke.push({ t: 'ul', items: [
-            '**KM-Muster Schule–Schulträger (30.07.2025)** mit Anlagen 1–3: it.kultus-bw.de → Datenschutz an Schulen → Auftragsverarbeitungsvertrag Schule–Schulträger. Für Schulträger, Kreismedienzentren und kommunale Rechenzentren. Besteht schon ein solcher Vertrag, genügt eine Ergänzung der Nummern 1, 2 und 4.',
-            '**KM-Vorlage ADV mit Anlage 1 (02/2021)** und Hinweise zur Verwendung: it.kultus-bw.de → Datenschutz an Schulen → Formulare. Für private Dienstleister. Viele Webhoster bieten eigene Verträge an; diese sind zulässig, wenn sie Art. 28 Abs. 3 DSGVO erfüllen.',
-        ] });
-
-        for (const av of avs) {
-            bloecke.push({ t: 'pagebreak' });
-            bloecke.push({ t: 'h2', text: `Vertrag mit ${av.name}` });
-            bloecke.push({ t: 'p', text: `**Vorlage:** ${av.vorlage === 'km-schultraeger' ? 'KM-Muster Schule–Schulträger' : 'KM-Vorlage ADV'}` });
-            bloecke.push({ t: 'h3', text: 'Vertragsparteien' });
-            bloecke.push({ t: 'p', text: `**Auftraggeber:** ${W(a, 'schule_name', 'Name der Schule')}, ${W(a, 'schule_anschrift', 'Anschrift').replace(/\n/g, ', ')}, vertreten durch die Schulleitung${a.schulleitung ? ' (' + a.schulleitung + ')' : ''}` });
-            bloecke.push({ t: 'p', text: `**Auftragsverarbeiter:** ${av.name}${av.anschrift ? ', ' + av.anschrift.replace(/\n/g, ', ') : ''}` });
-            bloecke.push({ t: 'p', text: `**Datenschutzbeauftragte:** Schule: ${W(a, 'dsb_kontakt', 'Kontakt DSB').replace(/\n/g, ', ')}; Auftragsverarbeiter: ${av.schluessel === 'traeger' && a.traeger_dsb ? a.traeger_dsb : L('Kontakt DSB des Auftragsverarbeiters')}` });
-            bloecke.push({ t: 'h3', text: 'Nr. 1 Gegenstand (Dienst ergänzen)' });
-            bloecke.push({ t: 'ul', items: av.aufgaben.map((x) => x + ' für das Verfahren „Online-Anmeldung mit ondisos“') });
-            bloecke.push({ t: 'h3', text: 'Nr. 2 Art und Zweck der Verarbeitung' });
-            bloecke.push({ t: 'p', text: `Die Schule nimmt mit der Software ondisos Anmeldungen für ihre Bildungsgänge online entgegen. Der Auftragsverarbeiter übernimmt: ${DSV.aufzaehlung(av.aufgaben)}. Umfang: ${DSV.aufzaehlung(av.umfang)}. Die Daten werden ausschließlich auf Weisung der Schule verarbeitet; eine Auswertung für eigene Zwecke findet nicht statt.` });
-            bloecke.push({ t: 'p', text: `**Betroffene Personen:** ${betroffene(analyse)}.` });
-            bloecke.push({ t: 'h3', text: 'Nr. 4 Kategorien personenbezogener Daten (ankreuzen und eintragen)' });
-            const avvKat = new Map();
-            for (const k of kats) {
-                if (!avvKat.has(k.avv)) avvKat.set(k.avv, []);
-                avvKat.get(k.avv).push(k.name);
-            }
-            if (!avvKat.has('Bewerberdaten')) avvKat.set('Bewerberdaten', ['Anmeldung/Bewerbung für einen Bildungsgang mit Status der Aufnahmeentscheidung']);
-            const technisch = av.schluessel === 'traeger' || av.schluessel === 'backend' || av.schluessel === 'wartung'
-                ? 'Zugriffsprotokoll (Zeitpunkt, Benutzer, IP-Adresse, Aktion); Benutzerkonten der Schule'
-                : 'Zugriffsprotokolle des Webservers (IP-Adresse, Zeitpunkt, aufgerufene Seite)';
-            avvKat.set('Technische Daten', [...(avvKat.get('Technische Daten') || []), technisch]);
-            if (av.schluessel !== 'hoster' && av.schluessel !== 'mail') {
-                avvKat.set('Nutzerkennungen', ['Benutzernamen der Beschäftigten mit Zugang zu ondisos']);
-                avvKat.set('Passwörter', ['nur als Hash gespeichert']);
-            }
-            bloecke.push({ t: 'table', head: ['☒ Kategorie', 'Daten'], widths: [3, 7],
-                rows: [...avvKat.entries()].map(([k, d]) => ['☒ ' + k, d.join('; ')]) });
-            bloecke.push({ t: 'h3', text: 'Anlage 2 (TOM)' });
-            bloecke.push({ t: 'p', text: av.schluessel === 'hoster' || av.schluessel === 'mail'
-                ? 'Die TOM des Dienstleisters (Rechenzentrum, Zugang, Datensicherung) liefert dieser. Zusätzlich die Maßnahmen der Software aus dem Dokument „Technische und organisatorische Maßnahmen“ beifügen.'
-                : 'Dokument „Technische und organisatorische Maßnahmen“ beifügen; Raum-, Netz- und Sicherungsmaßnahmen mit dem Betreiber abgleichen.' });
-            bloecke.push({ t: 'h3', text: 'Anlage 3 (Subunternehmer)' });
-            bloecke.push({ t: 'p', text: a.subunternehmer ? a.subunternehmer : L('Subunternehmer beim Auftragsverarbeiter erfragen, sonst „keine“') });
-        }
-        return bloecke;
+        return DSV.avvDokument(a, {
+            verfahren: 'Online-Anmeldung mit ondisos',
+            avs: auftragsverarbeiter(a),
+            betroffene: betroffene(analyse),
+            zweck: 'Die Schule nimmt mit der Software ondisos Anmeldungen für ihre Bildungsgänge online entgegen.',
+            ohneAv: [
+                'Nach Ihren Angaben betreibt die Schule Anmeldeserver, Webserver und Mailserver selbst, und kein Dienstleister hat Wartungszugang. Für ondisos ist daher **kein Auftragsverarbeitungsvertrag** erforderlich.',
+                'Betreut der Schulträger das Verwaltungsnetz, auf dem der Server steht, prüfen Sie, ob der bestehende Vertrag mit dem Schulträger („Bereitstellung des Verwaltungs- und Lehrernetzes sowie dazugehöriger Software“) die Wartung dieses Servers abdeckt.',
+            ],
+            kategorien: (av) => {
+                const m = new Map();
+                for (const k of kats) {
+                    if (!m.has(k.avv)) m.set(k.avv, []);
+                    m.get(k.avv).push(k.name);
+                }
+                if (!m.has('Bewerberdaten')) m.set('Bewerberdaten', ['Anmeldung/Bewerbung für einen Bildungsgang mit Status der Aufnahmeentscheidung']);
+                const technisch = ['traeger', 'backend', 'wartung'].includes(av.schluessel)
+                    ? 'Zugriffsprotokoll (Zeitpunkt, Benutzer, IP-Adresse, Aktion); Benutzerkonten der Schule'
+                    : 'Zugriffsprotokolle des Webservers (IP-Adresse, Zeitpunkt, aufgerufene Seite)';
+                m.set('Technische Daten', [...(m.get('Technische Daten') || []), technisch]);
+                if (av.schluessel !== 'hoster' && av.schluessel !== 'mail') {
+                    m.set('Nutzerkennungen', ['Benutzernamen der Beschäftigten mit Zugang zu ondisos']);
+                    m.set('Passwörter', ['nur als Hash gespeichert']);
+                }
+                return m;
+            },
+        });
     }
 
     function pruefliste(a, analyse) {
@@ -689,7 +617,7 @@
             w1: 1,
         });
 
-        return r.map((x, i) => ({ ...x, nr: 'R' + (i + 1), r0: DSV.risiko(x.schwere, x.w0), r1: DSV.risiko(x.schwere, x.w1) }));
+        return DSV.risikenBewerten(r);
     }
 
     function dsfa(a, analyse) {
@@ -697,9 +625,6 @@
         const avs = auftragsverarbeiter(a);
         const kats = kategorien(analyse);
         const art9 = kats.filter((k) => k.art9 || k.nachAufnahme);
-        const offen = liste.filter((x) => x.offen.length);
-        const hochNachher = liste.filter((x) => x.r1 === 3);
-        const hochOhneOffene = liste.filter((x) => x.r1 === 3 && !x.offen.length);
         const st = (n) => `${n} ${DSV.STUFEN[n]}`;
 
         const bloecke = [
@@ -768,37 +693,8 @@
                 'Technische Störungen und Schadsoftware',
             ] },
 
-            { t: 'h2', text: '6. Risikobeurteilung' },
-            { t: 'p', text: 'Schwere und Eintrittswahrscheinlichkeit in den Stufen 1 (vernachlässigbar) bis 4 (maximal); Risikobereich nach der Matrix im Anhang. „Vorher“ ohne, „nachher“ mit den Maßnahmen aus Abschnitt 7.' },
-            { t: 'table', head: ['Nr.', 'Ereignis und möglicher Schaden', 'Schwere', 'Wahrsch. vorher', 'Risiko vorher', 'Wahrsch. nachher', 'Restrisiko'],
-                widths: [0.7, 5.3, 1.3, 1.3, 1.3, 1.3, 1.3],
-                rows: liste.map((x) => [x.nr, `**${x.ereignis}**\n${x.schaden}`, String(x.schwere), String(x.w0), DSV.RISIKO_NAME[x.r0], String(x.w1) + (x.offen.length ? ' *' : ''), DSV.RISIKO_NAME[x.r1] + (x.offen.length ? ' *' : '')]) },
-            ...(offen.length ? [{ t: 'small', text: '* gilt erst, wenn die offenen Maßnahmen aus Abschnitt 7 umgesetzt sind.' }] : []),
-
-            { t: 'h2', text: '7. Abhilfemaßnahmen' },
-            { t: 'table', head: ['Nr.', 'Umgesetzt', 'Noch umzusetzen (verantwortlich, bis)'], widths: [0.7, 5, 4.3],
-                rows: liste.map((x) => [x.nr, x.massnahmen.length ? x.massnahmen.map((m) => '• ' + m).join('\n') : '–',
-                    x.offen.length ? x.offen.map((m) => `• ${m} (${L('wer, bis wann')})`).join('\n') : '–']) },
-
-            { t: 'h2', text: '8. Restrisiken und Ergebnis' },
+            ...DSV.dsfaRisikoBloecke(liste, 'vor jedem Anmeldezeitraum sowie bei wesentlichen Änderungen (neue Formularfelder, neuer Betreiber, größere Updates)'),
         ];
-
-        if (hochOhneOffene.length) {
-            bloecke.push({ t: 'p', text: `**Ergebnis:** Auch mit den Maßnahmen bleibt ein hohes Risiko (${hochOhneOffene.map((x) => x.nr).join(', ')}). Vor Beginn der Verarbeitung ist der Landesbeauftragte für den Datenschutz zu konsultieren (Art. 36 DSGVO).` });
-        } else if (hochNachher.length || offen.length) {
-            bloecke.push({ t: 'p', text: `**Ergebnis:** Mit den umgesetzten und den noch offenen Maßnahmen verbleibt kein hohes Risiko. Die Online-Anmeldung darf erst in Betrieb gehen, wenn die offenen Maßnahmen umgesetzt sind${hochNachher.length ? ` – insbesondere ${hochNachher.map((x) => x.nr).join(', ')}, sonst bleibt ein hohes Risiko und die Aufsichtsbehörde ist zu konsultieren (Art. 36 DSGVO)` : ''}.` });
-        } else {
-            bloecke.push({ t: 'p', text: '**Ergebnis:** Mit den umgesetzten Maßnahmen verbleibt kein hohes Risiko. Eine Konsultation der Aufsichtsbehörde nach Art. 36 DSGVO ist nicht erforderlich.' });
-        }
-        bloecke.push(
-            { t: 'p', text: `Verbleibende Risiken: ${liste.filter((x) => x.r1 === 2).map((x) => x.nr).join(', ') || 'keine'} im Bereich „Risiko“, ${liste.filter((x) => x.r1 === 1).map((x) => x.nr).join(', ') || 'keine'} gering. Die Schule trägt diese Restrisiken.` },
-            { t: 'p', text: `**Stellungnahme der/des Datenschutzbeauftragten:** ${L('Stellungnahme, Datum')}` },
-            { t: 'p', text: `**Entscheidung der Schulleitung:** ${L('Die Verarbeitung wird wie beschrieben durchgeführt / nach Umsetzung der Maßnahmen durchgeführt / nicht durchgeführt')}` },
-            { t: 'p', text: '\n\n______________________________          ______________________________\nOrt, Datum                                              Schulleitung' },
-            { t: 'p', text: '**Überprüfung:** vor jedem Anmeldezeitraum sowie bei wesentlichen Änderungen (neue Formularfelder, neuer Betreiber, größere Updates).' },
-            { t: 'h2', text: 'Anhang: Methode der Risikobewertung' },
-            ...DSV.risikoMethodeBloecke(),
-        );
         return bloecke;
     }
 

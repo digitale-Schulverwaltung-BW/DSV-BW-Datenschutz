@@ -48,6 +48,12 @@
     DSV.RECHTSGRUNDLAGE_SCHULE = 'Art. 6 Abs. 1 Unterabs. 1 Buchst. e, Abs. 3 DSGVO in Verbindung mit § 4 LDSG und §§ 1, 115 Schulgesetz '
         + 'Baden-Württemberg (SchG) sowie der Verwaltungsvorschrift „Datenschutz an öffentlichen Schulen“ vom 4. Juli 2019';
 
+    // Beschäftigtendaten (Lehrkräfte, Verwaltung). Vor Veröffentlichung mit DSB prüfen (README).
+    DSV.RECHTSGRUNDLAGE_BESCHAEFTIGTE = 'Art. 6 Abs. 1 Unterabs. 1 Buchst. c und e, Art. 88 DSGVO in Verbindung mit § 15 LDSG '
+        + '(Datenverarbeitung bei Dienst- und Arbeitsverhältnissen), soweit dies für die Organisation des Unterrichts und der Vertretungen erforderlich ist';
+
+    DSV.RECHTSGRUNDLAGE_BESCHAEFTIGTE_GESUNDHEIT = 'Art. 9 Abs. 2 Buchst. b DSGVO in Verbindung mit § 15 LDSG';
+
     DSV.RECHTSGRUNDLAGE_EINWILLIGUNG = 'Art. 6 Abs. 1 Unterabs. 1 Buchst. a, Art. 7 DSGVO (Einwilligung; jederzeit mit Wirkung für die Zukunft widerrufbar)';
 
     /** Verantwortlicher als Textzeilen. */

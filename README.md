@@ -6,17 +6,19 @@ Eintrag ins Verzeichnis der Verarbeitungstätigkeiten, Auftragsverarbeitungsvert
 ## Generator
 
 `generator/index.html` im Browser öffnen (Doppelklick genügt, kein Server, keine Installation). Ein kurzes Interview
-fragt Schule, Datenschutzbeauftragte/n, Betriebsmodell und Einstellungen ab; daraus entstehen Word-Dokumente:
+fragt Schule, Datenschutzbeauftragte/n, Betriebsmodell und Einstellungen ab; daraus entstehen Word-Dokumente.
+Im Generator: **ondisos** (Online-Schulanmeldung) und **VertretungsFlow** (Abwesenheitsmeldungen von Lehrkräften).
+Angaben zu Schule, DSB und Schulträger gelten für alle Werkzeuge; die übrigen Antworten merkt sich der Generator je Werkzeug.
 
 | Dokument | Zweck |
 |---|---|
 | Verzeichnis von Verarbeitungstätigkeiten | Eintrag nach Art. 30 DSGVO in der Gliederung des KM-Formulars (Nr. 1–8), übernehmbar in vvbw-online |
-| Datenschutzhinweise zur Online-Anmeldung | Informationen nach Art. 13 DSGVO; auf der Homepage veröffentlichen und im Einwilligungsfeld des Formulars verlinken |
-| Baustein Homepage-Datenschutzerklärung | Abschnitt für die allgemeine Datenschutzerklärung (KM-Muster) |
+| Datenschutzhinweise | Informationen nach Art. 13 DSGVO. ondisos: für Bewerber, auf der Homepage veröffentlichen und im Einwilligungsfeld verlinken. VertretungsFlow: für Beschäftigte, im Intranet |
+| Baustein Homepage-Datenschutzerklärung | nur ondisos: Abschnitt für die allgemeine Datenschutzerklärung (KM-Muster) |
 | Technische und organisatorische Maßnahmen | Anlage zum Verzeichnis (Nr. 7) und Anlage 2 zu Auftragsverarbeitungsverträgen |
 | Auftragsverarbeitung | Welche Verträge nötig sind, mit welcher KM-Vorlage, und was in Nr. 1, 2, 4 und die Anlagen gehört |
 | Folgenabschätzung | DSFA nach Art. 35 DSGVO und VwV Nr. 1.9: Schwellwert, Team, Beschreibung, Verhältnismäßigkeit, Risiken mit Matrix der KM-Hinweise zur Risikoanalyse, Maßnahmen, Restrisiko und Entscheidung |
-| Prüfliste | Offene Punkte: Folgenabschätzung, Löschroutine, Hinweise zu den Formularfeldern |
+| Prüfliste | Offene Punkte vor Inbetriebnahme; bei VertretungsFlow auch Personalrat und Hinweise an die Entwicklung |
 
 - Gelb markierte Stellen fehlen noch; orange Absätze sind Hinweise an die Schule und vor Gebrauch zu löschen.
 - Für ondisos können die Anmeldeformulare (JSON-Text aus dem Formular-Editor) eingelesen werden. Der Generator
@@ -36,25 +38,30 @@ node --test "generator/tests/*.test.mjs"
 - `js/core.js` – Dokumentmodell (Blöcke), HTML- und Textausgabe, Werkzeug-Registry
 - `js/docx.js` – DOCX-Schreiber ohne Abhängigkeiten (unkomprimiertes ZIP + WordprocessingML)
 - `js/survey-analyse.js` – SurveyJS-Formulare lesen, Felder Kategorien zuordnen, Warnungen
-- `js/gemeinsam.js` – Fragen und Textbausteine für alle Werkzeuge (Schule, DSB, Schulträger, Rechtsgrundlagen, Betroffenenrechte, LfDI)
+- `js/gemeinsam.js` – Fragen und Textbausteine für alle Werkzeuge (Schule, DSB, Schulträger, Rechtsgrundlagen, Betroffenenrechte, LfDI, Risikomatrix)
+- `js/bausteine.js` – gemeinsam aufgebaute Dokumentteile: Auftragsverarbeiter aus dem Betriebsmodell, Ausfüllhilfe AV-Vertrag, Risikoteil der Folgenabschätzung
 - `js/werkzeuge/<werkzeug>.js` – Fragen und Dokumente je Werkzeug; meldet sich mit `DSV.registriere({...})` an
 
 Ein weiteres Werkzeug: Faktenblatt unter `tools/<werkzeug>/fakten.md` anlegen, `js/werkzeuge/<werkzeug>.js` nach dem
-Muster von ondisos schreiben, in `index.html` und im Test einbinden.
+Muster von VertretungsFlow (ohne Formulare) oder ondisos (mit Formularanalyse) schreiben, in `index.html` und im Test einbinden.
 
 ## Unterlagen
 
 - [grundlagen/vwv-und-km-vorlagen.md](grundlagen/vwv-und-km-vorlagen.md): VwV „Datenschutz an öffentlichen Schulen“, KM-Vorlagen, Löschfristen, welche AVV-Vorlage wann (gilt für alle Werkzeuge)
 - [tools/ondisos/fakten.md](tools/ondisos/fakten.md): datenschutzrelevante Fakten zu ondisos (Grundlage der Textbausteine)
+- [tools/vertretungsflow/fakten.md](tools/vertretungsflow/fakten.md): datenschutzrelevante Fakten zu VertretungsFlow v1.1.0
 - [quellen/](quellen/): Textauszüge der KM-Dokumente und die Muster-AVV-DOCX des Staatlichen Schulamts
 
-Werkzeuge der Suite (Stand 16.12.2026): ondisos (im Generator), VertretungsFlow, WalletStudentID (mit Student-ID-portal
+Werkzeuge der Suite (Stand 16.12.2026): ondisos und VertretungsFlow (im Generator), WalletStudentID (mit Student-ID-portal
 und Student-ID-Kortpress), E-komo-mai, OpenBrowserSignage, SelfServices, ASV-Zeugnis-Archiv, asv-exporter.
 
 ## Vor einer Veröffentlichung prüfen
 
 - Geltung der VwV vom 4.7.2019.
 - E-Mail-Adresse des LfDI (`js/gemeinsam.js`, `DSV.LFDI`); die Anschrift Heilbronner Straße 35 gilt seit 22.12.2025.
+- VertretungsFlow (Beschäftigtendaten): Rechtsgrundlage Art. 6 Abs. 1 Buchst. c/e, Art. 88 DSGVO i. V. m. § 15 LDSG,
+  für den Grund „Krank“ Art. 9 Abs. 2 Buchst. b DSGVO (`DSV.RECHTSGRUNDLAGE_BESCHAEFTIGTE`), sowie die Mitbestimmung
+  des Personalrats nach LPVG mit der/dem DSB bzw. der Personalverwaltung abstimmen.
 - Die Texte sind Entwürfe ohne Rechtsberatung; die Schule verantwortet sie mit ihrer/ihrem Datenschutzbeauftragten.
 
 Entschieden: Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. e DSGVO (VwV Nr. 1.1.1 und Anlage 2), nicht Buchst. c,

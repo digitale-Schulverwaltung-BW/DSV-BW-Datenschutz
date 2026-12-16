@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { inflateRawSync } from 'node:zlib';
 
 const require = createRequire(import.meta.url);
-for (const f of ['core', 'docx', 'survey-analyse', 'gemeinsam', 'werkzeuge/ondisos']) require(`../js/${f}.js`);
+for (const f of ['core', 'docx', 'survey-analyse', 'gemeinsam', 'bausteine', 'werkzeuge/ondisos', 'werkzeuge/vertretungsflow']) require(`../js/${f}.js`);
 const DSV = globalThis.DSV;
 const ondisos = DSV.werkzeuge.ondisos;
 

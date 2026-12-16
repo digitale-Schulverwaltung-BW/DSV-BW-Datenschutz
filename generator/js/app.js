@@ -8,7 +8,8 @@
 
     const zustand = {
         werkzeug: Object.keys(DSV.werkzeuge)[0],
-        antworten: {},
+        gemeinsam: {},   // Antworten zu Schule, DSB, Schulträger – für alle Werkzeuge
+        jeWerkzeug: {},  // { werkzeugId: { frageId: wert } }
         formulare: [],   // [{bezeichnung, json}] – nur im Speicher, nicht in localStorage
         dokument: null,
     };
@@ -20,8 +21,39 @@
         return [...DSV.gemeinsameFragen, ...w.fragen];
     }
 
+    const gemeinsameIds = new Set(DSV.gemeinsameFragen.flatMap((g) => g.fragen.map((f) => f.id)));
+
+    /** Antworten des aktuellen Werkzeugs samt gemeinsamer Angaben. */
+    function antworten() {
+        return { ...zustand.gemeinsam, ...(zustand.jeWerkzeug[zustand.werkzeug] || {}) };
+    }
+
+    function setzeAntwort(id, wert) {
+        if (gemeinsameIds.has(id)) zustand.gemeinsam[id] = wert;
+        else (zustand.jeWerkzeug[zustand.werkzeug] = zustand.jeWerkzeug[zustand.werkzeug] || {})[id] = wert;
+    }
+
+    /** Übernimmt gespeicherte Antworten; Format 1 (flach, nur ondisos) wird aufgeteilt. */
+    function uebernehme(s) {
+        zustand.gemeinsam = {};
+        zustand.jeWerkzeug = {};
+        if (s.gemeinsam || s.jeWerkzeug) {
+            zustand.gemeinsam = s.gemeinsam || {};
+            zustand.jeWerkzeug = s.jeWerkzeug || {};
+        } else if (s.antworten) {
+            const werkzeug = s.werkzeug || 'ondisos';
+            for (const [id, wert] of Object.entries(s.antworten)) {
+                if (gemeinsameIds.has(id)) zustand.gemeinsam[id] = wert;
+                else (zustand.jeWerkzeug[werkzeug] = zustand.jeWerkzeug[werkzeug] || {})[id] = wert;
+            }
+        }
+        if (s.werkzeug && DSV.werkzeuge[s.werkzeug]) zustand.werkzeug = s.werkzeug;
+    }
+
+    const alsSpeicher = () => ({ version: 2, werkzeug: zustand.werkzeug, gemeinsam: zustand.gemeinsam, jeWerkzeug: zustand.jeWerkzeug });
+
     function mitStandardwerten() {
-        const a = { ...zustand.antworten };
+        const a = antworten();
         for (const g of alleFragen()) {
             for (const f of g.fragen) {
                 if (a[f.id] === undefined && f.standard !== undefined) a[f.id] = f.standard;
@@ -32,17 +64,14 @@
 
     function speichernLokal() {
         try {
-            localStorage.setItem(SPEICHER, JSON.stringify({ werkzeug: zustand.werkzeug, antworten: zustand.antworten }));
+            localStorage.setItem(SPEICHER, JSON.stringify(alsSpeicher()));
         } catch (e) { /* privater Modus: dann eben nicht */ }
     }
 
     function ladenLokal() {
         try {
             const s = JSON.parse(localStorage.getItem(SPEICHER) || 'null');
-            if (s && s.antworten) {
-                zustand.antworten = s.antworten;
-                if (s.werkzeug && DSV.werkzeuge[s.werkzeug]) zustand.werkzeug = s.werkzeug;
-            }
+            if (s) uebernehme(s);
         } catch (e) { /* ignorieren */ }
     }
 
@@ -137,7 +166,7 @@
     function eingabeGeaendert(e) {
         const t = e.target;
         if (!t.name) return;
-        zustand.antworten[t.name] = t.value;
+        setzeAntwort(t.name, t.value);
         speichernLokal();
         sichtbarkeit();
         neuBerechnenVerzoegert();
@@ -238,7 +267,7 @@
     }
 
     function dateiname(d) {
-        const schule = (zustand.antworten.schule_name || '').replace(/[^A-Za-z0-9ÄÖÜäöüß-]+/g, '-').replace(/^-|-$/g, '');
+        const schule = (zustand.gemeinsam.schule_name || '').replace(/[^A-Za-z0-9ÄÖÜäöüß-]+/g, '-').replace(/^-|-$/g, '');
         return `${d.datei}${schule ? '-' + schule : ''}.docx`;
     }
 
@@ -254,7 +283,7 @@
     }
 
     const DOCX_TYP = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-    const fusszeile = (d) => `${d.titel} – ${zustand.antworten.schule_name || ''}`.replace(/ – $/, '');
+    const fusszeile = (d) => `${d.titel} – ${zustand.gemeinsam.schule_name || ''}`.replace(/ – $/, '');
 
     // ---------- Start ----------
 
@@ -299,7 +328,7 @@
         });
 
         $('speichern').addEventListener('click', () => {
-            const daten = JSON.stringify({ werkzeug: zustand.werkzeug, antworten: zustand.antworten, formulare: zustand.formulare }, null, 2);
+            const daten = JSON.stringify({ ...alsSpeicher(), formulare: zustand.formulare }, null, 2);
             herunterladen(`datenschutz-antworten-${zustand.werkzeug}.json`, daten, 'application/json');
         });
         $('laden').addEventListener('change', async (e) => {
@@ -308,12 +337,9 @@
             if (!datei) return;
             try {
                 const s = JSON.parse(await datei.text());
-                zustand.antworten = s.antworten || {};
+                uebernehme(s);
+                $('werkzeug').value = zustand.werkzeug;
                 zustand.formulare = Array.isArray(s.formulare) ? s.formulare : [];
-                if (s.werkzeug && DSV.werkzeuge[s.werkzeug]) {
-                    zustand.werkzeug = s.werkzeug;
-                    $('werkzeug').value = s.werkzeug;
-                }
                 speichernLokal();
                 baueInterview();
                 zeigeFormulare();
@@ -324,7 +350,8 @@
         });
         $('zuruecksetzen').addEventListener('click', () => {
             if (!confirm('Alle Antworten und Formulare verwerfen?')) return;
-            zustand.antworten = {};
+            zustand.gemeinsam = {};
+            zustand.jeWerkzeug = {};
             zustand.formulare = [];
             try { localStorage.removeItem(SPEICHER); } catch (e) { /* ignorieren */ }
             baueInterview();
