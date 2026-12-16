@@ -11,8 +11,12 @@ VertretungsFlow-Repository.
 - Rollen: teacher, dept_head, planner, admin (`backend/app/models/models.py:22-28`).
 - Sichtbarkeit: Lehrkräfte nur eigene; **dept_head, planner und admin sehen alle Abwesenheiten der Schule**
   (`backend/app/services/permission_service.py:28-33`), keine Begrenzung auf die eigene Abteilung.
-- Gründe (feste Liste, `backend/app/schemas/schemas.py:13-21`): Krank, Fortbildung, Prüfung, Exkursion, Privat,
-  Dienstlich, Sonstiges. **„Krank“ ist ein Gesundheitsdatum (Art. 9 DSGVO).**
+- Gründe (feste Liste `ALLOWED_REASONS`, `backend/app/schemas/schemas.py`): Fortbildung, Prüfung, Exkursion, Privat,
+  Dienstlich, Sonstiges.
+- **„Krank“ entfernt nach v1.1.0:** VertretungsFlow ist für geplante Abwesenheiten da; Krankmeldungen kommen meist
+  telefonisch und laufen über den Dienstweg. Ältere Datensätze mit `sick` bleiben lesbar (`LEGACY_REASONS`), erscheinen
+  in Oberfläche und Mails neutral als „Abwesenheit“ und verschwinden mit der automatischen Löschung. In v1.1.0 war
+  „Krank“ wählbar (Gesundheitsdatum, Art. 9 DSGVO) und stand als „Krankheit“ in den Mails.
 - Freitexte: Begründung (Pflicht bei Privat/Sonstiges, bis 2000 Zeichen), Klassen bei Exkursion, Bemerkungen an
   Schulleitung/Planung, Hinweise je Stunde, Nachrichtenverlauf (Rückfragen/Antworten).
 - Anhänge bei jedem Grund (PDF/JPG/PNG, bis 5 Dateien à 10 MB) → Atteste möglich.
@@ -40,7 +44,7 @@ VertretungsFlow-Repository.
 - **unpkg.com**: React/ReactDOM werden bei jedem Aufruf vom CDN geladen, ohne SRI
   (`wordpress-plugin/includes/class-shortcode.php:40-54`) → IP-Adresse der Lehrkraft an Dritte.
 - **E-Mail (SMTP)**: Benachrichtigungen an Abteilungsleitungen (optional), Planung, Admins bei Einreichung mit
-  **Name und Grund im Klartext** (z. B. „Krankheit“), Zeitraum, Link; Rückfragen mit Volltext; keine Anhänge,
+  **Name und Grund im Klartext** (z. B. „Privat“), Zeitraum, Link; Rückfragen mit Volltext; keine Anhänge,
   keine Begründung. TLS je nach Port (465/587; Port 25 ohne TLS möglich).
 - **LDAP** nur im Standalone-Modus (nicht Standard); ohne Zertifikatsprüfung.
 
@@ -69,9 +73,10 @@ VertretungsFlow-Repository.
 
 ## Konsequenzen für die Dokumente
 
-- Beschäftigtendaten: Rechtsgrundlage Art. 6 Abs. 1 Buchst. c/e, Art. 88 DSGVO i. V. m. § 15 LDSG; für „Krank“
-  Art. 9 Abs. 2 Buchst. b DSGVO. Mit DSB prüfen, ob Krankmeldungen überhaupt in das Werkzeug gehören.
+- Beschäftigtendaten: Rechtsgrundlage Art. 6 Abs. 1 Buchst. c/e, Art. 88 DSGVO i. V. m. § 15 LDSG. Gesundheitsdaten
+  nur noch, wenn Lehrkräfte sie entgegen dem Hinweis in Freitexte oder Anhänge schreiben (dann Art. 9 Abs. 2 Buchst. b);
+  der Generator fragt die Version ab (v1.1.0 noch mit „Krank“).
 - Personalrat: Leistungs- und Verhaltenskontrolle technisch möglich → Mitbestimmung (LPVG), Dienstvereinbarung.
-- DSFA: Gesundheitsdaten + schulweite Einsicht + Mailversand → Folgenabschätzung empfehlenswert.
-- Code-Befunde (unpkg, Rollen ohne Abteilungsbezug, Grund in Mails, Logs, CSRF) gehören als Hinweise in die
+- DSFA: mögliche Verhaltenskontrolle + schulweite Einsicht + Mailversand → Folgenabschätzung empfehlenswert.
+- Code-Befunde v1.1.0 (unpkg, Rollen ohne Abteilungsbezug, Grund in Mails, Logs, CSRF) gehören als Hinweise in die
   Prüfliste; Behebung im VertretungsFlow-Repository.

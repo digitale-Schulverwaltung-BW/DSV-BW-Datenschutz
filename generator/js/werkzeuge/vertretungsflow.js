@@ -10,7 +10,7 @@
 
     const JA = [{ wert: 'ja', text: 'Ja' }, { wert: 'nein', text: 'Nein' }];
     const JA_UNBEKANNT = [...JA, { wert: 'unbekannt', text: 'Weiß nicht' }];
-    const VERSION = 'v1.1.0';
+    const VERSION = 'v1.1.0';            // Stand der Code-Befunde (unpkg, Rollen, Logs)
 
     const fragen = [
         {
@@ -64,8 +64,12 @@
         {
             gruppe: 'Nutzung in der Schule',
             fragen: [
-                { id: 'krank_erlaubt', frage: 'Dürfen Lehrkräfte in VertretungsFlow den Grund „Krank“ angeben?', typ: 'auswahl', optionen: JA, pflicht: true,
-                    hilfe: 'VertretungsFlow ist für geplante Abwesenheiten gedacht. „Krank“ ist ein Gesundheitsdatum (Art. 9 DSGVO), wird schulweit sichtbar und steht in den Benachrichtigungs-Mails. In v1.1.0 lässt sich der Grund nicht abschalten; „Nein“ bedeutet eine Dienstanweisung.' },
+                { id: 'vf_version', frage: 'Welche Version von VertretungsFlow ist installiert?', typ: 'auswahl', standard: 'aktuell',
+                    optionen: [
+                        { wert: 'aktuell', text: 'Neuer als v1.1.0 (ohne Grund „Krank“)' },
+                        { wert: 'alt', text: 'v1.1.0 oder älter (mit Grund „Krank“)' },
+                    ],
+                    hilfe: 'VertretungsFlow ist für geplante Abwesenheiten da; Krankmeldungen laufen über den Dienstweg. Nach v1.1.0 gibt es den Grund „Krank“ (ein Gesundheitsdatum, Art. 9 DSGVO) nicht mehr.' },
                 { id: 'atteste_erlaubt', frage: 'Dürfen Anhänge ärztliche Bescheinigungen enthalten?', typ: 'auswahl', optionen: JA, standard: 'nein',
                     hilfe: 'Anhänge sind bei jedem Grund möglich. Atteste gehören in die Personalakte, nicht in VertretungsFlow.' },
                 { id: 'rollen_personen', frage: 'Wer hat welche Rolle?', typ: 'textarea',
@@ -101,7 +105,9 @@
     // ---------- Ableitungen ----------
 
     const ja = (a, id) => a[id] === 'ja';
-    const gesundheit = (a) => a.krank_erlaubt !== 'nein' || ja(a, 'atteste_erlaubt');
+    /** Ältere Versionen bieten den Grund „Krank“ noch an. */
+    const krank = (a) => a.vf_version === 'alt';
+    const gesundheit = (a) => krank(a) || ja(a, 'atteste_erlaubt');
 
     function auftragsverarbeiter(a) {
         return DSV.standardAuftragsverarbeiter(a, {
@@ -120,7 +126,7 @@
     function datenkategorien(a) {
         return [
             ['Stammdaten', 'Name, Benutzername, dienstliche E-Mail-Adresse, Rolle, WebUntis-Kürzel', 2],
-            ['Abwesenheit', 'Zeitraum, Grund (Fortbildung, Prüfung, Exkursion, Privat, Dienstlich, Sonstiges' + (a.krank_erlaubt !== 'nein' ? ', Krank' : '') + '), Status, wer wann genehmigt oder eingetragen hat', a.krank_erlaubt !== 'nein' ? 4 : 3],
+            ['Abwesenheit', 'Zeitraum, Grund (Fortbildung, Prüfung, Exkursion, Privat, Dienstlich, Sonstiges' + (krank(a) ? ', Krank' : '') + '), Status, wer wann genehmigt oder eingetragen hat', krank(a) ? 4 : 3],
             ['Begründungen und Nachrichten', 'Freitext-Begründung (bei Privat/Sonstiges Pflicht), Bemerkungen an Schulleitung und Planung, Rückfragen und Antworten', 3],
             ['Betroffener Unterricht', 'Datum, Stunde, Fach, Klasse, Raum, Vertretungshinweis (keine Schülerdaten)', 1],
             ['Anhänge', 'z. B. Einladung zur Fortbildung, Programm einer Exkursion' + (ja(a, 'atteste_erlaubt') ? ', ärztliche Bescheinigungen' : ''), ja(a, 'atteste_erlaubt') ? 4 : 3],
@@ -176,7 +182,7 @@
             ['8.1', 'Rechtmäßigkeit, Treu und Glauben, Transparenz', 'Rechtsgrundlage siehe Nr. 2. Die Beschäftigten werden mit dem Datenschutzhinweis für Beschäftigte informiert; ' + (a.personalrat === 'ja' ? 'Dienstvereinbarung mit dem Personalrat.' : L('Beteiligung des Personalrats'))],
             ['8.2', 'Zweckbindung', 'Die Daten dienen ausschließlich der Organisation von Vertretungen. Eine Auswertung zur Leistungs- oder Verhaltenskontrolle findet nicht statt.'],
             ['8.3', 'Datenminimierung', 'Aus WebUntis werden nur Fach, Klasse, Raum und Zeiten übernommen; keine Schülerdaten. '
-                + (a.krank_erlaubt === 'nein' ? 'Der Grund „Krank“ wird nach Dienstanweisung nicht verwendet; Krankmeldungen laufen über den Dienstweg.' : L('Erforderlichkeit des Grundes „Krank“ begründen'))
+                + (krank(a) ? L('Update einspielen: neuere Versionen kennen den Grund „Krank“ nicht mehr') : 'VertretungsFlow erfasst nur geplante Abwesenheiten; einen Grund „Krank“ gibt es nicht, Krankmeldungen laufen über den Dienstweg.')
                 + (ja(a, 'atteste_erlaubt') ? '' : ' Ärztliche Bescheinigungen werden nicht hochgeladen.')],
             ['8.4', 'Richtigkeit', 'Die Lehrkraft erfasst ihre Angaben selbst und sieht den Bearbeitungsstand; Änderungen nach der Genehmigung werden den Beteiligten gemeldet.'],
             ['8.5', 'Speicherbegrenzung', 'Löschfristen siehe Nr. 6.'],
@@ -204,7 +210,7 @@
             { t: 'h2', text: '3. Zweck und Rechtsgrundlage' },
             { t: 'p', text: 'Mit VertretungsFlow melden Sie geplante Abwesenheiten, damit die Schule Ihren Unterricht vertreten oder verlegen kann. Ihre Angaben werden nur dafür verwendet, nicht zur Leistungs- oder Verhaltenskontrolle.' },
             { t: 'p', text: `Rechtsgrundlage ist ${rechtsgrundlage(a)}.` },
-            ...(a.krank_erlaubt === 'nein' ? [{ t: 'p', text: '**Krankmeldungen gehören nicht in VertretungsFlow.** Melden Sie Erkrankungen wie bisher auf dem Dienstweg.' }] : []),
+            { t: 'p', text: '**Krankmeldungen gehören nicht in VertretungsFlow.** Melden Sie Erkrankungen wie bisher auf dem Dienstweg.' },
             { t: 'p', text: 'Bitte geben Sie in Begründungen, Nachrichten und Anhängen keine Angaben zu Ihrer Gesundheit oder zu Dritten an, die für die Vertretung nicht nötig sind.' + (ja(a, 'atteste_erlaubt') ? '' : ' Laden Sie keine ärztlichen Bescheinigungen hoch.') },
             { t: 'h2', text: '4. Welche Daten verarbeitet werden' },
             { t: 'ul', items: datenkategorien(a).map(([k, d]) => `**${k}:** ${d}`) },
@@ -333,11 +339,11 @@
                 w1: a.abteilungsleitung_rolle !== 'nein' ? 3 : 2,
             },
             {
-                ereignis: 'Grund der Abwesenheit (z. B. „Krankheit“) in E-Mails an mehrere Empfänger',
+                ereignis: `Grund der Abwesenheit (z. B. „${krank(a) ? 'Krankheit' : 'Privat'}“) in E-Mails an mehrere Empfänger`,
                 schaden: 'Offenlegung über Postfächer, Weiterleitungen, unverschlüsselten Versand',
                 schwere: s, w0: 3,
                 massnahmen: ['Nur dienstliche Adressen als Empfänger', 'Keine Begründungen und keine Anhänge in den Mails', a.mail_tls === 'ja' ? 'Verschlüsselter Versand (TLS)' : ''].filter(Boolean),
-                offen: [a.mail_tls === 'ja' ? '' : 'Verschlüsselten Mailversand einrichten (Port 465/587)', a.krank_erlaubt !== 'nein' ? 'Software-Änderung: Grund nicht in die Mail schreiben, nur Link' : ''].filter(Boolean),
+                offen: [a.mail_tls === 'ja' ? '' : 'Verschlüsselten Mailversand einrichten (Port 465/587)', krank(a) ? 'Update einspielen (Grund „Krank“ entfällt)' : ''].filter(Boolean),
                 w1: a.mail_tls === 'ja' ? 2 : 3,
             },
             {
@@ -437,7 +443,7 @@
             { t: 'h2', text: '4. Notwendigkeit und Verhältnismäßigkeit' },
             { t: 'ul', items: [
                 '**Erforderlichkeit:** Die Schule muss Vertretungen planen; die digitale Meldung ersetzt Papier und E-Mail und zeigt die betroffenen Stunden automatisch.',
-                '**Datenminimierung:** ' + (a.krank_erlaubt === 'nein' ? 'Krankmeldungen laufen nicht über VertretungsFlow.' : 'Ob der Grund „Krank“ für die Vertretungsplanung erforderlich ist, ist zu begründen; für die Vertretung genügt meist der Zeitraum.') + ' Aus WebUntis werden keine Schülerdaten übernommen.',
+                '**Datenminimierung:** ' + (krank(a) ? 'Die installierte Version bietet noch den Grund „Krank“ an; für die Vertretung genügt der Zeitraum. Update einspielen.' : 'Krankmeldungen laufen nicht über VertretungsFlow; die Software kennt keinen Grund „Krank“.') + ' Aus WebUntis werden keine Schülerdaten übernommen.',
                 '**Zweckbindung:** keine Auswertung zur Leistungs- oder Verhaltenskontrolle' + (a.personalrat === 'ja' ? ' (Dienstvereinbarung).' : '.'),
                 `**Speicherbegrenzung:** automatische Löschung nach ${tage(a, 'loeschfrist_tage', 90)} Tagen; Anhänge beim Eintragen.`,
                 '**Transparenz:** Datenschutzhinweis für Beschäftigte.',
@@ -454,7 +460,9 @@
         const punkte = [
             `**Personalrat:** ${a.personalrat === 'ja' ? 'Dienstvereinbarung liegt vor.' : 'Vor Inbetriebnahme beteiligen (Mitbestimmung bei technischen Einrichtungen zur Verhaltens- und Leistungskontrolle, LPVG); Dienstvereinbarung mit Zweck, Rollen, Auswertungsverbot und Löschfrist.'}`,
             '**Datenschutz-Folgenabschätzung:** Entwurf im Dokument „Folgenabschätzung“ mit DSFA-Team, DSB und Personalrat prüfen und von der Schulleitung entscheiden lassen.' + (offen.length ? ` Offene Maßnahmen: ${offen.map((x) => x.nr).join(', ')}.` : ''),
-            a.krank_erlaubt === 'nein' ? '**Dienstanweisung:** Krankmeldungen nicht über VertretungsFlow; im Kollegium bekannt machen.' : '**Grund „Krank“:** Erforderlichkeit mit der/dem DSB klären. Er ist schulweit für Leitungsrollen sichtbar und steht in den E-Mails.',
+            krank(a)
+                ? '**Update:** Die installierte Version bietet noch den Grund „Krank“ an (Gesundheitsdatum, schulweit für Leitungsrollen sichtbar, in den E-Mails). Auf eine Version nach v1.1.0 aktualisieren; bis dahin per Dienstanweisung untersagen.'
+                : '**Kollegium informieren:** Krankmeldungen laufen weiter über den Dienstweg, nicht über VertretungsFlow. Ältere Einträge mit „Krank“ (aus v1.1.0) verschwinden mit der automatischen Löschung.',
             '**Datenschutzhinweis für Beschäftigte** veröffentlichen.',
             avs.length ? `**Verträge:** ${DSV.aufzaehlung(avs.map((x) => x.name))} – vor Inbetriebnahme abschließen.` : '',
             a.webuntis_av !== 'ja' ? '**WebUntis:** Prüfen, ob ein Auftragsverarbeitungsvertrag mit der Untis GmbH besteht (für WebUntis selbst; VertretungsFlow liest nur).' : '',
@@ -467,7 +475,7 @@
         const software = [
             'React und ReactDOM werden von unpkg.com geladen (IP-Übertragung an Dritte, ohne Integritätsprüfung): lokal ausliefern.',
             'Leitungsrollen sehen alle Abwesenheiten der Schule: Sicht der Abteilungsleitung auf die eigene Abteilung beschränken.',
-            'Der Grund steht in den Benachrichtigungs-Mails: nur Link verschicken oder Grund weglassen.',
+            'Der Grund (z. B. „Privat“) steht in den Benachrichtigungs-Mails: nur Link verschicken oder Grund weglassen.',
             'Hinweis an Freitext- und Upload-Feldern: keine Gesundheitsangaben, keine Atteste.',
             'Protokolle enthalten E-Mail-Adressen, Betreffzeilen mit Namen und Dateinamen von Anhängen: reduzieren.',
             'Benutzerdatensätze werden nie gelöscht: Abgleich mit WordPress oder Löschfunktion.',

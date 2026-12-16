@@ -59,9 +59,9 @@ und Student-ID-Kortpress), E-komo-mai, OpenBrowserSignage, SelfServices, ASV-Zeu
 
 - Geltung der VwV vom 4.7.2019.
 - E-Mail-Adresse des LfDI (`js/gemeinsam.js`, `DSV.LFDI`); die Anschrift Heilbronner Straße 35 gilt seit 22.12.2025.
-- VertretungsFlow (Beschäftigtendaten): Rechtsgrundlage Art. 6 Abs. 1 Buchst. c/e, Art. 88 DSGVO i. V. m. § 15 LDSG,
-  für den Grund „Krank“ Art. 9 Abs. 2 Buchst. b DSGVO (`DSV.RECHTSGRUNDLAGE_BESCHAEFTIGTE`), sowie die Mitbestimmung
-  des Personalrats nach LPVG mit der/dem DSB bzw. der Personalverwaltung abstimmen.
+- VertretungsFlow (Beschäftigtendaten): Rechtsgrundlage Art. 6 Abs. 1 Buchst. c/e, Art. 88 DSGVO i. V. m. § 15 LDSG
+  (`DSV.RECHTSGRUNDLAGE_BESCHAEFTIGTE`; Art. 9 Abs. 2 Buchst. b nur noch bei v1.1.0 mit Grund „Krank“ oder erlaubten
+  Attesten) sowie die Mitbestimmung des Personalrats nach LPVG mit der/dem DSB bzw. der Personalverwaltung abstimmen.
 - Die Texte sind Entwürfe ohne Rechtsberatung; die Schule verantwortet sie mit ihrer/ihrem Datenschutzbeauftragten.
 
 Entschieden: Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. e DSGVO (VwV Nr. 1.1.1 und Anlage 2), nicht Buchst. c,
