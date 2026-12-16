@@ -1,0 +1,174 @@
+Kultusministerium Baden-Württemberg
+
+Hinweise zur Verwendung der Vorlagen für die Auftragsdatenverarbeitung
+nach Art. 28 EU-DSGVO
+
+Werden personenbezogene Daten im Auftrag einer öffentlichen Stelle durch eine
+andere Stelle oder Person verarbeitet, dann bezeichnet man dies als Auftragsdaten-
+verarbeitung (ADV). Dabei sind auch Wartungsarbeiten und vergleichbare Hilfstätig-
+keiten durch Stellen oder Personen außerhalb der verarbeitenden Stelle im Zusam-
+menhang mit einer Verarbeitung personenbezogener Daten als Datenverarbeitung
+im Auftrag zu sehen. Die Schule wird dabei als Auftraggeber, der Auftragnehmer,
+also der Dienstleister, als Auftragsverarbeiter bezeichnet.
+
+Erfolgt eine Verarbeitung im Auftrag eines Verantwortlichen, so arbeitet dieser nur
+mit Auftragsverarbeitern, die hinreichend Garantien dafür bieten, dass geeignete
+technische und organisatorische Maßnahmen so durchgeführt werden, dass die Ver-
+arbeitung im Einklang mit den Anforderungen der EU-DSGVO erfolgt und den Schutz
+der Rechte der betroffenen Person gewährleistet. Die Einhaltung genehmigter Ver-
+haltensregeln gemäß Artikel 40 EU-DSGVO oder eines genehmigten Zertifizierungs-
+verfahrens gemäß Artikel 42 EU-DSGVO durch einen Auftragsverarbeiter kann als
+Faktor herangezogen werden, um hinreichende Garantien hierfür nachzuweisen.
+
+Der Vertrag ist schriftlich abzufassen, dies kann auch in einem elektronischen For-
+mat erfolgen. Hierfür kann die vom Kultusministerium erstellte Vorlage verwendet
+werden.
+Die vorliegende Hilfe erläutert, wie die Vorlagen verwendet werden und wo diese von
+der Schule ergänzt bzw. vervollständigt werden müssen.
+
+Für den Vertrag zwischen Schule und Auftragsverarbeiter müssen insgesamt drei
+Dokumente verwendet werden:
+       1. Das eigentliche Vertragsdokument. Hierfür können Sie die
+           Vorlage "Vorlage ADV.docx" verwenden.
+           Dieses Dokument stellt den vertraglichen Rahmen der Ver-
+           einbarung zwischen Schule und Auftragnehmer dar und legt
+           insbesondere den konkreten Leistungsumfang fest. Ferner
+           nimmt es Bezug auf die Anlagen 1 und 2, die dadurch zum
+           Vertragsbestandteil werden.
+       2. Anlage 1, Vorlage " Vorlage ADV Anlage1.docx"
+           In diesem Dokument werden die Pflichten und Rechte von
+           Schule und Auftragnehmer detailliert festgelegt.
+       3. Anlage 2
+           Für dieses Dokument gibt es keine Vorlage, weil sich der In-
+           halt nach der jeweiligen Auftragsdatenverarbeitung richten
+           muss.
+
+
+
+Stand: 02/2021
+Grundsätzlich gilt, dass die Schule alle Dokumente entsprechend ihrer eigenen, kon-
+kreten Bedürfnisse anpassen, ergänzen oder erweitern kann. In der Regel sollte es
+jedoch genügen, lediglich das Vertragsdokument und die Anlage 1 an den dafür vor-
+gesehenen Stellen auszufüllen und zusammen mit dem Auftragsverarbeiter die An-
+lage 2 zu erstellen.
+
+Alle Dokumentenvorlagen müssen durch die Schule noch ergänzt, also ausgefüllt
+werden. Das Ausfüllen bzw. Erstellen der Dokumente ist erforderlich, um den konkre-
+ten Auftrag, also die Auftragsdatenverarbeitung, die vom Auftragnehmer durchge-
+führt werden soll, detailliert im Auftrag darzustellen.
+
+Im Folgenden erhalten Sie Hinweise zum Ausfüllen bzw. Erstellen der einzelnen Do-
+kumente
+
+zu 1. Vertragsdokument
+ Name und Anschrift der Schule und Anschrift des Dienstleisters müssen einge-
+    tragen werden.
+ Unter Nr. 1 ist anzugeben, welche Dienste der Auftragnehmer erbringen soll.
+    Hierzu muss der Name / die Bezeichnung des Dienstes, beispielsweise der Name
+    des vom Auftragsverarbeiter betriebenen Verfahrens, eingetragen werden.
+ Ebenfalls einzutragen ist die Art der Verarbeitung (Verarbeitungsweise)
+        o Auf welcher Software, also mittels welcher Computerprogramme, erfolgt
+           die Verarbeitung?
+        o Was wird mit den Daten durchgeführt, wie werden diese Daten verarbeitet?
+           Werden diese lediglich beim Dienstleister gespeichert? Finden Übermitt-
+           lungen oder Veröffentlichungen statt?
+ Zudem ist der Zweck der Verarbeitung einzutragen (was ist der Zweck der Verar-
+    beitung, was soll durch die Verarbeitung erreicht werden?)
+ Ferner ist unter Nr. 1 die Liste des Kreises derjenigen Personen, deren Daten
+    verarbeitet werden sollen, als "Streichliste" zu verstehen. D. h. alle nicht zutref-
+    fenden Personengruppen sind zu löschen. Sollten darüber hinaus die Daten wei-
+    terer Betroffener verarbeitet werden, ist dies hier einzutragen. Dabei ist zu beach-
+    ten, dass die Schule als Nächstes prüfen muss, ob für die Verarbeitung über-
+    haupt eine Rechtsgrundlage vorhanden ist.
+Bsp.: it-Service Moodle
+Der Auftragnehmer stellt die Lernplattform Moodle zur Verfügung. Moodle ist eine
+Software zur Unterstützung von E-Learning. Der Schule werden leere sog. Kursräu-
+me zur Verfügung gestellt, die diese selbst mit Inhalt füllen kann; dazu stehen vielfäl-
+tige Inhaltstypen zur Verfügung: Arbeitsunterlagen, Erstellen einer Text- oder Web-
+seite, Verlinken, Anlegen von Verzeichnissen. Folgende Lernaktivitäten können
+durchgeführt werden: Abstimmung, Aufgabenstellungen für Schüler, Chat, Forum,
+Glossar, Lektionen, Tests, Umfragen, Wiki Workshop.
+Ein Inhalt wird nicht vorgegeben, für diesen sind die Schulen selbst verantwortlich.
+Es wird lediglich eine Plattform bereitgestellt.
+zu 2. Anlage 1
+In diesem Dokument muss lediglich die Kopfzeile mit dem Namen des Auftragneh-
+mers ergänzt werden. Ebenso ist unter Nr. 1 der Auftragsverarbeiter einzutragen.
+In Bezug auf den Einsatz von Unterauftragnehmern sieht die EU-DSGVO zwei Vari-
+anten für die Genehmigung durch den Auftraggeber vor. Diese sind in der Vorlage
+aufgeführt. Daher ist bei Nr. 4.1 entweder der erste oder zweite Textbloch zu strei-
+chen. Das Kultusministerium empfiehlt, den zweiten Textblock zu streichen, damit
+sichergestellt ist, dass die Schule dem Einsatz jedes Subunternehmers einzeln zu-
+stimmen kann.
+Eine weitere Bearbeitung dieser Vorlage ist in der Regel nicht erforderlich, kann im
+Einzelfall aber durchaus sinnvoll sein. Dies sollte jedoch nur durch datenschutzrecht-
+lich versierte Personen gemacht werden.
+
+zu 3. Anlage 2
+In diesem Dokument müssen zunächst alle vom Auftragsverarbeiter verarbeiteten
+personenbezogenen Daten(-arten) aufgelistet werden. Sofern es sich um personen-
+bezogene Daten von verschiedenen betroffenen Personen(-gruppen) handelt, ist
+diese Liste bspw. in tabellarischer Form zu erstellen, damit ersichtlich ist, um welche
+personenbezogene Daten von welchen betroffen Personen es sich handelt. Bei einer
+Darstellung dieser Daten muss auch an "technische Daten" gedacht werden, wie et-
+wa log-Dateien, die bei der Nutzung von Internetportalen entstehen.
+Ferner müssen sämtliche vom Auftragsverarbeiter zu treffenden Datenschutzmaß-
+nahmen dargestellt werden. Dabei müssen die nach § 32 Abs. 1 EU-DSGVO gefor-
+derten Maßnahmen detailliert, konkret und in nachvollziehbarer Weise dargestellt
+werden.
+Dabei genügt es nicht, lediglich aufzunehmen, dass eine Maßnahme umgesetzt wur-
+de. Es ist vielmehr konkret, detailliert und nachvollziehbar zu beschreiben, auf wel-
+che Weise, also mittels welcher Technologie eine Maßnahme realisiert wird.
+Bsp.:
+ Es genügt nicht, zu beschreiben, dass eine Verschlüsselung erfolgt. Es ist viel-
+    mehr erforderlich darzustellen, dass die übertragenen Daten z. B. mittels des
+    Verschlüsselungsprogramms TrueCrypt per Verschlüsselungsalgorithmus AES-
+    256 verschlüsselt sind.
+ Es genügt nicht, darzustellen, dass eine Verfügbarkeit per Datensicherung ge-
+    währleistet wird. Es sind neben der genauen Weise, auf die eine Datensicherung
+    erfolgt, auch weitere Maßnahmen zur Sicherstellung einer Verfügbarkeit (z.B. re-
+    dundante Festplatten, der Einsatz einer USV usw.) zu erläutern.
+
+Wie kann man an diese Informationen gelangen?
+Diese Daten sind im Wesentlichen technischer Natur und erfordern datenschutz-
+rechtliches Verständnis und zudem Fachwissen aus der Informatik. Dennoch gelingt
+es, das Dokument zusammenzustellen:
+Viele Auftragnehmer verfügen bereits von sich aus über eine Darstellung der bei-
+spielsweise in deren Rechenzentrum getroffenen technischen und organisatorischen
+Maßnahmen. Diese können dann beim Erteilen des Auftrags als ein Bestandteil zur
+Anlage 2 genommen werden. Zu beachten gilt, dass die Schulen die notwendigen
+technischen und organisatorischen Maßnahmen festzulegen haben, die der Auftrag-
+nehmer dann umsetzen muss. Falls ein potenzieller Auftragnehmer eine solche Zu-
+sammenstellung noch nicht hat, sollte er dazu verpflichtet werden, die von ihm ge-
+troffenen Maßnahmen darzustellen. Hier kann es empfehlenswert sein, diese Anfor-
+derung in den Vertrag aufzunehmen bzw. bereits bei einer eventuellen Ausschrei-
+bung in den Anforderungskatalog verpflichtend aufzunehmen.
+
+Um dann noch die für die jeweilige Anwendung, also das zu betreibende Verfahren,
+spezifischen technischen Maßnahmen festzulegen, ist der Auftragnehmer darüber
+hinaus dazu verpflichtet, ein Datenschutz- und Sicherheitskonzept zu erstellen. Diese
+Pflicht ergibt sich aus Nr. 1.3 der Vertragsvorlage. Das Datenschutz- und Sicher-
+heitskonzept wird dann ebenfalls zur Anlage 2 genommen.
+Ein solches Konzept kann beispielsweise unter Zuhilfenahme des Bundesamtes für
+Sicherheit in der Informationstechnik (BSI) - "IT-Grundschutz" - erstellt werden, wobei
+das Modul Datenschutz unbedingt mit berücksichtigt werden muss. Informationen
+zum "IT-Grundschutz" findet man auf der Homepage des BSI: www.bsi.bund.de
+
+Auf diese Weise erhält man eine Zusammenstellung aller vom Auftragnehmer zu rea-
+lisierenden technischen und organisatorischen Maßnahmen.
+
+Hinweis: Die oben beschriebene Vertragsvorlage berücksichtigt lediglich die daten-
+schutzrechtlichen Aspekte. Weitere, beispielsweise kaufmännische Aspekte, werden
+in der Vorlage für die ADV nicht berücksichtigt und müssen ggf. gesondert geregelt
+werden. Hierzu könnte das Vertragswerk "EVB-IT" verwendet werden. Weitere Hin-
+weise finden Sie hier: www.evb-it.de
+
+Es wird empfohlen, möglichst die vom Kultusministerium bereitgestellten Ver-
+tragsvorlagen zu verwenden. Diese sind sorgfältig auszufüllen.
+Änderung des vorgegebenen Textes dürfen nur von datenschutzrechtlich kundigen
+Personen durchgeführt werden, wenn diese sich über die Tragweite der Änderungen
+im Klaren sind.
+Sofern andere Vertragsunterlagen genutzt werden sollen, ist die Schule dafür ver-
+antwortlich, deren Rechtmäßigkeit zu überprüfen, insbesondere ob die Vorgaben des
+Art. 28 EU-DSGVO eingehalten wurden. Der Datenschutzbeauftragte der Schule
+kann dabei unterstützen.
+

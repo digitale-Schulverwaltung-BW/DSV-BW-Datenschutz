@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+    <title>DSV-BW Datenschutz-Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopfleiste">
+    <div>
+        <h1>Datenschutz-Generator</h1>
+        <p>Verzeichnis von Verarbeitungstätigkeiten, Datenschutzhinweise und Auftragsverarbeitung für die Werkzeuge der Digitalen Schulverwaltung BW</p>
+    </div>
+    <div class="kopf-aktionen">
+        <label>Werkzeug
+            <select id="werkzeug"></select>
+        </label>
+        <button type="button" id="speichern" class="zweitrangig">Antworten speichern</button>
+        <label class="knopf zweitrangig">Antworten laden<input type="file" id="laden" accept=".json,application/json" hidden></label>
+        <button type="button" id="zuruecksetzen" class="zweitrangig">Zurücksetzen</button>
+    </div>
+</header>
+
+<p class="datenschutz-info">Alles läuft in diesem Browser. Antworten und Formulare verlassen den Rechner nicht; die Antworten (ohne Formulare) bleiben bis zum Zurücksetzen im Browser gespeichert.</p>
+
+<main class="arbeitsflaeche">
+    <section class="interview" aria-label="Fragen">
+        <form id="fragen" autocomplete="off"></form>
+
+        <fieldset id="formulare-bereich" class="gruppe" hidden>
+            <legend>Anmeldeformulare</legend>
+            <p class="hilfe">Optional, aber empfohlen: Kopieren Sie in ondisos unter <em>Formulare → Bearbeiten</em> den JSON-Text jedes Formulars und fügen Sie ihn hier ein, oder laden Sie JSON-Dateien hoch. Daraus ermittelt der Generator die Datenkategorien und prüft die Felder gegen die Verwaltungsvorschrift.</p>
+            <label for="formular-name">Bezeichnung</label>
+            <input type="text" id="formular-name" placeholder="z. B. Berufsschule">
+            <label for="formular-json">JSON-Text</label>
+            <textarea id="formular-json" rows="5" spellcheck="false" placeholder='{"pages": [ … ]}'></textarea>
+            <div class="zeile">
+                <button type="button" id="formular-hinzu">Formular hinzufügen</button>
+                <label class="knopf zweitrangig">JSON-Dateien wählen<input type="file" id="formular-dateien" accept=".json,application/json" multiple hidden></label>
+            </div>
+            <p id="formular-fehler" class="fehler" role="alert"></p>
+            <ul id="formular-liste" class="formular-liste"></ul>
+        </fieldset>
+    </section>
+
+    <section class="ausgabe" aria-label="Dokumente">
+        <div class="ausgabe-kopf">
+            <div id="reiter" class="reiter" role="tablist"></div>
+            <div class="zeile">
+                <button type="button" id="docx">Word (.docx)</button>
+                <button type="button" id="alle-docx" class="zweitrangig">Alle als Word</button>
+                <button type="button" id="kopieren" class="zweitrangig">Text kopieren</button>
+            </div>
+        </div>
+        <article id="vorschau" class="vorschau" tabindex="0"></article>
+    </section>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/survey-analyse.js"></script>
+<script src="js/gemeinsam.js"></script>
+<script src="js/werkzeuge/ondisos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

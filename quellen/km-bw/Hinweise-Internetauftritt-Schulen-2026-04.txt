@@ -1,0 +1,443 @@
+Kultusministerium Baden-Württemberg
+
+
+
+
+             Hinweise zu Angaben im Internetauftritt von Schulen
+
+Sofern eine Schule einen Internetauftritt (Website / Homepage) hat, muss diese ver-
+schiedene Rechtsvorschriften beachten, aus denen sich u. a. Informationspflichten
+ergeben.
+In dieser Handreichung werden die datenschutzrechtlich erforderlichen Informations-
+pflichten sowie die vorgeschriebenen Angaben zum Impressum erläutert. Die daten-
+schutzrechtlichen Informationen und die Angaben zum Impressum müssen von jeder
+Seite des Internetauftritts aus leicht zugänglich sein. Es wird empfohlen, diese in der
+Kopf- oder Fußzeile des Auftritts einzubinden.
+
+
+Die Übernahme der in Anlage 1 bis 3 zu findenden Musterformulierungen wird emp-
+fohlen. Selbstverständlich sollen dabei nur die Textpassagen/Varianten übernommen
+werden, die den tatsächlichen Gegebenheiten an der jeweiligen Schule entsprechen.
+
+
+1. Datenschutzrechtliche Aspekte
+
+
+1.1 Daten des Datenschutzbeauftragten der Schule
+Gemäß Art. 37 Abs. 7 EU-DSGVO muss die Schule die Kontaktdaten ihres Daten-
+schutzbeauftragten veröffentlichen. Dies soll in der Regel auf der Homepage der
+Schule geschehen. Dabei genügt es, eine E-Mail-Adresse (z. B. Datenschutzbeauf-
+tragter@xy-Schule.de) oder eine Telefonnummer (unter der jemand zu den üblichen
+Bürozeiten erreichbar ist) zu nennen.
+
+
+1.2 Informationspflicht aufgrund der EU-DSGVO
+Gemäß Art. 13 EU-DSGVO muss die Schule als Verantwortliche den betroffenen
+Personen, die die Homepage nutzen, zum Zeitpunkt der Erhebung Folgendes mittei-
+len:
+   •   Namen und Kontaktdaten des Verantwortlichen sowie gegebenenfalls seines Vertreters
+   •   Kontaktdaten des Datenschutzbeauftragten
+   •   Verarbeitungszwecke sowie Rechtsgrundlage für die Verarbeitung
+   •   gegebenenfalls die Empfänger oder Kategorien von Empfängern der personenbezogenen Daten und
+       gegebenenfalls die Absicht der Schule, die personenbezogenen Daten an ein Drittland oder eine in-
+       ternationale Organisation zu übermitteln, sowie das Vorhandensein oder das Fehlen eines Angemes-
+       senheitsbeschlusses der Kommission (gibt es z. B. in Bezug auf die Schweiz). Im Falle von Übermitt-
+       lungen vorbehaltlich geeigneter Datenschutzgarantien oder interner und von einer Datenschutzauf-
+       sichtsbehörde genehmigter Datenschutzvorschriften, ein Verweis auf die geeigneten oder angemes-
+       senen Garantien oder Datenschutzvorschriften und die Möglichkeit, wie eine Kopie von ihnen zu er-
+       halten ist, oder wo sie verfügbar sind.)
+       Hinweis: sofern die Homepage durch einen Dienstleister betrieben wird, zählt dieser auch als Emp-
+       fänger und muss hier benannt werden.
+
+                                                                                                         1
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+   •   Speicherdauer oder, falls dies nicht möglich ist, die Kriterien für die Festlegung der Speicherdauer
+   •   Bestehen eines Rechts auf Auskunft seitens des Verantwortlichen über die betreffenden personen-
+       bezogenen Daten sowie auf Berichtigung oder Löschung oder auf Einschränkung der Verarbeitung
+       oder eines Widerspruchsrechts gegen die Verarbeitung sowie des Rechts auf Datenübertragbarkeit
+   •   Bestehen eines Rechts, die Einwilligung jederzeit zu widerrufen, wenn die Verarbeitung auf der er-
+       teilten Einwilligung der betroffenen Person beruht, ohne dass dabei die Rechtmäßigkeit der aufgrund
+       der Einwilligung bis zum Widerruf erfolgten Verarbeitung berührt wird,
+   •   Bestehen eines Beschwerderechts bei einer Datenschutz-Aufsichtsbehörde
+
+
+Selbstverständlich muss die betroffene Person wissen, welche personenbezogenen
+Daten von ihr verarbeitet werden.
+
+
+1.3 Umsetzung der Informationspflichten nach EU-DSGVO
+Welche Informationen konkret bereitgestellt werden müssen, hängt vom (funktiona-
+len) Umfang der Homepage ab. Auf Homepages können die verschiedensten Arten
+von Diensten angeboten werden. Im einfachsten Fall werden lediglich allgemeine In-
+formationen über die Schule bereitgestellt. Es gibt aber auch die Möglichkeiten, über
+in Homepages eingebettete Kontaktformulare mit der Schule zu kommunizieren oder
+nach entsprechender Useranmeldung passgenaue Informationen (z. B. online-Stun-
+denpläne) zu erhalten, bis hin zu Blogs. Daneben finden möglicherweise statistische
+Auswertungen über die Nutzung der Homepage statt. In all diesen Fällen werden in
+der Regel personenbezogene Daten der betroffenen Personen verarbeitet.
+Die in der Anlage beigefügte Vorlage einer Datenschutzerklärung muss daher ggf.
+angepasst werden, entsprechend der konkret mit der jeweiligen Homepage durchge-
+führten Verarbeitung.
+Personenbezogene Daten werden auch dann erhoben, wenn z. B. eine Online-Re-
+gistrierung verlangt bzw. ermöglicht wird, wenn sonstige Formulare online ausgefüllt
+werden können oder wenn mittels E-Mail mit der Schule kommuniziert werden kann.
+Personenbezogene Daten können aber auch ohne Kenntnis des Besuchers einer
+Website gesammelt werden, wenn z. B. Cookies oder Protokollierungen verwendet
+werden.
+Sammeln Websites nur aggregierte, nicht personenbezogene Daten über ihre Besu-
+cher, z. B. für Statistiken über Seitenabrufe, oder nur anonymisierte Daten in Form
+von auf Domain-Ebene reduzierten IP-Adressen, stellt dies keine Verarbeitung per-
+sonenbezogener Daten dar. Die Veröffentlichung von Online-Datenschutzerklärun-
+gen ist somit nicht generell nötig, wird jedoch empfohlen, weil damit evtl. vorhandene
+Bedenken und Befürchtungen der Besucher ausgeräumt werden können.
+Spätestens zu dem Zeitpunkt, wenn der Nutzer zur Angabe persönlicher Daten auf-
+gefordert wird (z. B. Ausfüllen eines Online-Formulars oder Beginn einer Kommuni-
+kation mittels E-Mail) oder wenn Dateien mit direktem oder indirektem Personenbe-
+zug von seinem Rechner abgerufen werden, die dort schon gespeichert vorliegen
+
+                                                                                                          2
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+(etwa in den bereits erwähnten Cookies), muss der Diensteanbieter den Nutzer un-
+terrichten. Im Falle von Cookies ist zudem eine aktive Einwilligung des Internetnut-
+zers erforderlich, sofern das Speichern und Auslesen von Informationen dieser Coo-
+kies erfolgt. Die Unterrichtung muss vollständig und verständlich sein. Diese Unter-
+richtung bzw. der Hinweis auf die Unterrichtung ist so anzubringen, dass ein Nutzer
+sie üblicherweise zur Kenntnis nimmt, wenn er das entsprechende Angebot aufruft.
+Die Online-Datenschutzerklärung sollte von jeder Seite des Internetangebotes aus
+erreichbar sein. Dies kann erreicht werden, in dem sie z. B. in Navigationsleisten
+oder in Fuß- oder Kopfzeilen jeder Seite durch einen Link über eine typische, aussa-
+gekräftige Schaltfläche (z. B. "Datenschutzerklärung“ oder „Online-Datenschutzerklä-
+rung") aufrufbar sind. Außerdem sollte die Datenschutzerklärung vor jeder Eingabe
+personenbezogener Daten, z. B. in Formularen, angeboten werden oder zumindest
+aufgerufen werden können. Vor jedem zu setzenden dauerhaften Cookie sollte sie
+zur Kenntnisnahme systemseitig angeboten werden.
+
+
+1.4 Einwilligungserklärung
+Eine Einwilligung des Nutzers in die Erhebung und Verwendung seiner personenbe-
+zogenen Daten kann auch elektronisch erklärt werden, der Verantwortliche muss je-
+doch nachweisen können, dass die betroffene Person tatsächlich eingewilligt hat.
+Dabei ist zu beachten, dass
+         • der Nutzer seine Einwilligung bewusst und eindeutig erteilt hat, eine Vorein-
+         stellung bspw. durch ein bereits gesetztes Kreuz in einem Abfragefeld zur Ein-
+         willigung erfüllt diese Vorgabe nicht
+         • deutlich gemacht wird, wofür die Einwilligung abgegeben werden soll: Wel-
+         che personenbezogenen Daten sind betroffen? Was passiert mit ihnen? Wer
+         erhält Zugriff auf die Daten? Werden die personenbezogenen Daten mit weite-
+         ren Daten verknüpft? Welchen Zwecken dient das?
+         • die Einwilligung protokolliert wird,
+         • der Nutzer den Inhalt der Einwilligung jederzeit abrufen kann und
+         • der Nutzer die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen
+        kann, wobei die Erklärung des Widerrufs genau so einfach sein muss, wie die
+        Einwilligungserklärung selbst.
+Die Protokollierung der Einwilligung soll sicherstellen, dass die Bewusstheit, Integrität
+und Authentizität der Einwilligung gewährleistet sind. Die Einwilligung muss auf der
+freien Entscheidung des Nutzers beruhen. So kann beispielsweise das Akzeptieren
+eines Cookies durch Drücken der OK-Taste, wenn nicht auch eine Ablehnungsmög-
+lichkeit vorhanden ist, nicht als Einwilligung in diesem Sinne verstanden werden. Ein-
+willigungserklärungen sollten also, neben den oben genannten Informationen, dem
+
+
+                                                                                        3
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+Nutzer die Möglichkeit bieten, für den Fall seiner Einwilligung dies durch aktives Han-
+deln, z. B. dem Ankreuzen durch Klicken von "Einverstanden" zu erklären, wobei die
+Default-Einstellung natürlich nicht "Einverstanden" sein darf.
+Der Verzicht des Nutzers auf seine Unterrichtung, d. h. das Nicht-Lesen bzw. Nicht-
+Anklicken der Online-Datenschutzerklärung, gilt nicht als Einwilligung. Eine darauf
+folgende Datenerhebung wäre nicht zulässig.
+Zu protokollieren sind insbesondere der Zeitpunkt und der durch die Einwilligung ge-
+schaffene Umfang der personenbezogenen Daten, die der Diensteanbieter dadurch
+zu erheben oder zu verwenden berechtigt ist.
+Der Nutzer ist auch vor Erklärung seiner Einwilligung u. a. auf sein Recht des jeder-
+zeitigen Widerrufs mit Wirkung für die Zukunft hinzuweisen (Art. 7 EU-DSGVO). Fer-
+ner auf seine Rechte auf Auskunft, auf Berichtigung, Löschung oder Einschränkung
+der Verarbeitung, sowie seines Widerspruchsrechts sowie seines Rechts auf Daten-
+übertragbarkeit (Art. 15 bis Art. 21 EU-DSGVO).
+Bei der Verwendung von Cookies ist stets eine Einwilligung des Internetnutzers erfor-
+derlich, sofern das Speichern und Auslesen von Informationen (z. B. zu Analysezwe-
+cken u. a. für Werbemaßnahmen oder für das Tracken / Verfolgen von Benutzerakti-
+vitäten) mittels dieser Cookies erfolgt.
+
+
+2. Impressum
+
+
+2.1. Allgemeine Impressumspflicht
+Es ist ein Impressum nach § 5 DDG mit folgenden Angaben in die Homepage einzu-
+binden:
+   - Name und Anschrift des Diensteanbieters, bei juristischen Personen zusätzlich
+       die Rechtsform (§ 5 Ziff. 1 DDG),
+       Dies ist bei öffentlichen Schulen das Land Baden-Württemberg, da bei öffentli-
+       chen Schulen Landesbedienstete die Inhalte gestalten und redaktionell verant-
+       worten.
+   - Die vertretungsberechtigte Person (§ 5 Ziff. 1 DDG).
+        Dies ist bei Schulen der Schulleiter/die Schulleiterin.
+   -    Angaben, die eine schnelle elektronische Kontaktaufnahme und unmittelbare
+        Kommunikation mit dem Diensteanbieter ermöglichen, einschließlich der Ad-
+        resse der elektronischen Post (§ 5 Ziff. 2 DDG),
+   -    Soweit vorhanden, die Umsatzsteueridentifikationsnummer (§ 5 Ziff. 6 DDG).
+
+
+   2.2. Verantwortliche Person für journalistisch-radaktionelle Inhalte
+   Anbieter journalistisch-redaktionell gestalteter Angebote müssen darüber hinaus
+   einen Verantwortlichen mit Namen und Anschrift benennen (§ 18 MStV).
+
+                                                                                      4
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+   Kennzeichnend für journalistische Angebote sind z. B. die Ausrichtung an Fakten,
+   ein gewisses Maß an Aktualität und eine gewisse Selektivität und Strukturierung,
+   die Ergebnis eines Auswahlprozesses ist. Erfüllt nur ein Teil (etwa eine Rubrik der
+   Website) die Anforderungen des § 18 MStV, gilt die erweiterte Impressumspflicht
+   für das gesamte Telemedium.
+   Es ist also ratsam, bei allen Internetauftritten von Schulen eine verantwortliche
+   Person im Sinne des Presserechts zu benennen.
+
+
+   3. Rechtliche Hinweise
+
+   Auch wenn es keine gesetzliche Verpflichtung dazu gibt, empfiehlt es sich eben-
+   falls, rechtliche Hinweise zum Urheberrecht (Copyright-Hinweise) und zur Haftung
+   in die Homepage aufzunehmen (Anlage 3). Wichtig ist es, beim Einsatz von Copy-
+   right-Vermerken deutlich zu machen, worauf sich diese konkret beziehen (Web-
+   site-Gestaltung, Fotos, Texte usw. Welche Nutzungen darf der Besucher des In-
+   ternetauftritts in Anspruch nehmen?).
+
+
+
+Anlage1: Mustererklärung Datenschutz
+
+                                       Datenschutzerklärung
+
+1. Verantwortlicher und Datenschutzbeauftragter
+1.1 Verantwortlicher gem. Art. 4 Abs. 7 EU-Datenschutz-Grundverordnung (EU-DSGVO) ist [Name,
+ladungsfähige Anschrift, E-Mail-Adresse] (siehe unser Impressum).
+1.2 Unseren Datenschutzbeauftragten erreichen Sie unter [Datenschutz@xy-Schule.com] oder unse-
+rer Postadresse mit dem Zusatz „der Datenschutzbeauftragte“.
+
+2. Information über die Erhebung personenbezogener Daten, Speicherdauer
+2.1 Im Folgenden informieren wir über die Erhebung personenbezogener Daten bei Nutzung unserer
+Website. Personenbezogene Daten sind alle Daten, die auf Sie persönlich beziehbar sind, z. B.
+Name, Adresse, E-Mail-Adressen, Nutzerverhalten.
+2.2 Bei Ihrer Kontaktaufnahme mit uns per E-Mail oder über ein Kontaktformular werden die von Ihnen
+mitgeteilten Daten (Ihre E-Mail-Adresse, ggf. Ihr Name und Ihre Telefonnummer) von uns gespeichert,
+um Ihre Fragen zu beantworten. Die in diesem Zusammenhang anfallenden Daten löschen wir, nach-
+dem die Speicherung nicht mehr erforderlich ist, oder schränken die Verarbeitung ein, falls gesetzliche
+Aufbewahrungspflichten bestehen.
+2.3 Falls wir für einzelne Funktionen unseres Angebots auf beauftragte Dienstleister zurückgreifen
+oder Ihre Daten für werbliche Zwecke nutzen möchten, werden wir Sie untenstehend im Detail über
+die jeweiligen Vorgänge informieren. Dabei nennen wir auch die festgelegten Kriterien der Speicher-
+dauer.
+
+3. Ihre Rechte
+3.1 Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen
+Daten:
+   –   Recht auf Auskunft,
+   –   Recht auf Berichtigung oder Löschung,
+   –   Recht auf Einschränkung der Verarbeitung,
+   –   Recht auf Widerspruch gegen die Verarbeitung,
+
+                                                                                                      5
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+   –   Recht auf Datenübertragbarkeit.
+3.2 Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung
+Ihrer personenbezogenen Daten durch uns zu beschweren. Die Datenschutzaufsichtsbehörde ist der
+Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg (LfDI), Heil-
+bronner Straße 35, 70191 Stuttgart.
+3.3 Werden personenbezogene Daten an ein Drittland oder an eine internationale Organisation
+übermittelt, so haben Sie das Recht, über die geeigneten Garantien gemäß Art. 46 EU-DSGVO im Zu-
+sammenhang mit der Übermittlung unterrichtet zu werden.
+
+4. Erhebung und Zweck personenbezogener Daten bei Besuch unserer Website
+4.1 Bei der bloß informatorischen Nutzung der Website, also wenn Sie sich nicht registrieren oder uns
+anderweitig Informationen übermitteln, erheben wir nur die personenbezogenen Daten, die Ihr Brow-
+ser an unseren Server übermittelt. Wenn Sie unsere Website betrachten möchten, erheben wir die fol-
+genden Daten, die für uns technisch erforderlich sind, um Ihnen unsere Website anzuzeigen und die
+Stabilität und Sicherheit zu gewährleisten (Rechtsgrundlage ist Art. 6 Abs. 1 lit. e EU-DSGVO):
+
+              •     IP-Adresse
+              •     Datum und Uhrzeit der Anfrage
+              •     Zeitzonendifferenz zur Greenwich Mean Time (GMT)
+              •     Inhalt der Anforderung (konkrete Seite)
+              •     Zugriffsstatus/HTTP-Statuscode
+              •     jeweils übertragene Datenmenge
+              •     Website, von der die Anforderung kommt
+              •     Browser
+              •     Betriebssystem und dessen Oberfläche
+              •     Sprache und Version der Browsersoftware.
+4.2 Zusätzlich zu den zuvor genannten Daten werden bei Ihrer Nutzung unserer Website Cookies auf
+Ihrem Rechner gespeichert. Bei Cookies handelt es sich um kleine Textdateien, die auf Ihrer Fest-
+platte dem von Ihnen verwendeten Browser zugeordnet gespeichert werden und durch welche der
+Stelle, die den Cookie setzt (hier durch uns), bestimmte Informationen zufließen. Cookies können
+keine Programme ausführen oder Viren auf Ihren Computer übertragen. Sie dienen dazu, das Inter-
+netangebot insgesamt nutzerfreundlicher und effektiver zu machen. Sie können den Einsatz der Coo-
+kies ablehnen.
+4.3 Einsatz von Cookies 1:
+   a) Diese Website nutzt folgende Arten von Cookies, deren Umfang und Funktionsweise im Folgen-
+      den erläutert werden:
+          –       Transiente Cookies (dazu b)
+          –       Persistente Cookies (dazu c).
+   b) Transiente Cookies werden automatisiert gelöscht, wenn Sie den Browser schließen. Dazu zäh-
+      len insbesondere die Session-Cookies. Diese speichern eine sogenannte Session-ID, mit wel-
+      cher sich verschiedene Anfragen Ihres Browsers der gemeinsamen Sitzung zuordnen lassen.
+      Dadurch kann Ihr Rechner wiedererkannt werden, wenn Sie auf unsere Website zurückkehren.
+      Die Session-Cookies werden gelöscht, wenn Sie sich ausloggen oder den Browser schließen.
+   c) Persistente Cookies werden automatisiert nach einer vorgegebenen Dauer gelöscht, die sich je
+      nach Cookie unterscheiden kann. Sie können die Cookies in den Sicherheitseinstellungen Ihres
+      Browsers jederzeit löschen.
+   d) Sie können Ihre Browser-Einstellung entsprechend Ihren Wünschen konfigurieren und z. B. die
+      Annahme von Third-Party-Cookies oder allen Cookies ablehnen. Wir weisen Sie darauf hin,
+      dass Sie eventuell nicht alle Funktionen dieser Website nutzen können.
+   e) [Wir setzen Cookies ein, um Sie für Folgebesuche identifizieren zu können, falls Sie über einen
+      Account bei uns verfügen. Andernfalls müssten Sie sich für jeden Besuch erneut einloggen.]
+   f) [Die genutzten Flash-Cookies werden nicht durch Ihren Browser erfasst, sondern durch Ihr
+      Flash-Plug-in. Weiterhin nutzen wir HTML5 storage objects, die auf Ihrem Endgerät abgelegt
+      werden. Diese Objekte speichern die erforderlichen Daten unabhängig von Ihrem verwendeten
+      Browser und haben kein automatisches Ablaufdatum. Wenn Sie keine Verarbeitung der Flash-
+      Cookies wünschen, müssen Sie ein entsprechendes Add-On installieren, z. B. „Better Privacy“
+
+                                                                                                        6
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+       für Mozilla Firefox (https://addons.mozilla.org/de/firefox/addon/betterprivacy/) oder das Adobe-
+       Flash-Killer-Cookie für Google Chrome. Die Nutzung von HTML5 storage objects können Sie
+       verhindern, indem Sie in Ihrem Browser den privaten Modus einsetzen. Zudem empfehlen wir,
+       regelmäßig Ihre Cookies und den Browser-Verlauf manuell zu löschen.]
+5. Links auf andere Webseiten
+Wenn wir Links zu Webseiten anderer Organisationen bereitstellen, gilt diese Datenschutzerklärung
+nicht für die Verarbeitung personenbezogener Daten durch diese Organisation. Wir empfehlen Ihnen
+daher, die Datenschutzhinweise auf den anderen von Ihnen besuchten Webseiten zu lesen.
+
+
+
+
+   1: Diesen Absatz 4 können Sie entfernern, wenn Sie keine Cookies verwenden bzw. müssen ihn in Anhängigkeit von den eingesetzten Cookies anpas-
+       sen.
+
+
+
+
+                                                                                                                                                7
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+Anlage 2: Muster-Impressum
+
+        Herausgeber
+        Land Baden-Württemberg,
+        vertreten durch … Schule
+        Hausadresse
+        Telefon-Nr.
+        Telefax-Nr.
+        E-Mail der entsprechenden Schule
+
+        Vertretungsberechtigte: Name des Schulleiters/der Schulleiterin, E-Mail
+
+        USt-ID Nr. soweit vorhanden
+
+        Verantwortlich im Sinne von § 18 MStV
+        Schule
+        Adresse
+        Organisationseinheit
+        verantwortliche Person
+        Telefon-Nr.
+        Telefax-Nr.
+        E-Mail der verantwortlichen Person
+
+
+        Ist vom Internetauftritt der Schule aus ein Zugriff auf Erzeugnisse wie Schulzeitungen
+        oder Schülerzeitungen möglich, ohne dass es sich dabei um verlinkte Homepages
+        handelt, ist das Impressum wie folgt zu ergänzen:
+
+        Verantwortlicher für … entsprechendes Erzeugnis
+        verantwortliche Person
+        Adresse Organisationseinheit
+        Telefonnr.
+        E-Mail der verantwortlichen Person
+
+
+
+
+                                                                                                 8
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+Anlage 3: Muster „Rechtliche Hinweise“
+
+
+Urheberrecht
+Texte, Bilder, Grafiken und Fotos sowie die Gestaltung dieser Internetseiten unterlie-
+gen dem Urheberrecht. Sie dürfen von Ihnen nur zum privaten und sonstigen eige-
+nen Gebrauch im Rahmen des § 53 Urheberrechtsgesetz (UrhG) ohne jede Ände-
+rung vervielfältigt werden. Eine Verbreitung von Kopien (analog oder digital) oder
+Auszügen ist nur mit schriftlicher Genehmigung zulässig. Der Nachdruck und die
+Auswertung von Pressemitteilungen und Reden sind mit Quellenangabe gestattet.
+Texte, Bilder, Grafiken und sonstige Materialien können ganz oder teilweise dem Ur-
+heberrecht Dritter unterliegen. Die Inhalte Dritter sind als solche kenntlich gemacht
+und dürfen ohne Einwilligung des Rechteinhabers nicht vervielfältigt, öffentlich zu-
+gänglich gemacht oder öffentlich wiedergegeben werden.
+
+
+Haftung für Inhalte
+Die Informationen, die Sie auf diesem Internetauftritt vorfinden, wurden nach bestem
+Wissen und Gewissen sorgfältig zusammengestellt und geprüft. Für die Richtigkeit,
+Vollständigkeit, Aktualität oder Qualität und jederzeitige Verfügbarkeit der bereit ge-
+stellten Informationen wird jedoch keine Gewähr übernommen.
+Diensteanbieter sind gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten
+verantwortlich. Die Artikel 4 bis 8 der Verordnung (EU) 2022/2065 gelten für Dienste-
+anbieter einschließlich der öffentlichen Stellen, unabhängig davon, ob für die Nut-
+zung ein Entgelt erhoben wird. Diensteanbieter, die Nutzern einen Internetzugang
+über ein drahtloses lokales Netzwerk zur Verfügung stellen, können auf freiwilliger
+Basis die Nutzer identifizieren, eine Passworteingabe verlangen oder andere freiwil-
+lige Maßnahmen ergreifen. Sie dürfen hierzu jedoch nicht von einer Behörde ver-
+pflichtet werden (vgl. § 7 Abs. 2 DDG)
+
+
+Dieser Internetauftritt enthält auch Links oder Verweise auf Internetauftritte Dritter.
+Diese Links zu den Internetauftritten Dritter stellen keine Zustimmung zu deren Inhal-
+ten durch den Herausgeber dar.
+Für die Inhalte der externen Links sind die jeweiligen Anbieter oder Betreiber (Urhe-
+ber) der Seiten verantwortlich. Mit den Links zu anderen Internetauftritten wird den
+Nutzern lediglich der Zugang zur Nutzung der Inhalte vermittelt.
+Die externen Links wurden zum Zeitpunkt der Linksetzung nach bestem Wissen und
+Gewissen auf eventuelle Rechtsverstöße überprüft. Eine ständige inhaltliche Über-
+prüfung der externen Links ist ohne konkrete Anhaltspunkte einer Rechtsverletzung
+nicht möglich. Bei Verlinkungen auf die Webseiten Dritter, die außerhalb des Verant-
+wortungsbereichs des Herausgebers liegen, würde eine Haftungsverpflichtung nur
+
+                                                                                          9
+Stand: 04/2026
+Kultusministerium Baden-Württemberg
+
+
+bestehen, wenn der Herausgeber von den rechtswidrigen Inhalten Kenntnis erlangen
+und es technisch möglich und zumutbar wäre, die Nutzung dieser Inhalte zu verhin-
+dern. Sollten Sie der Ansicht sein, dass die verlinkten externen Seiten gegen gelten-
+des Recht verstoßen oder sonst unangemessene Inhalte haben, so teilen Sie uns
+dies bitte mit.
+
+
+
+
+                                                                                   10
+Stand: 04/2026
+
