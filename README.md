@@ -7,7 +7,8 @@ Eintrag ins Verzeichnis der Verarbeitungstätigkeiten, Auftragsverarbeitungsvert
 
 `generator/index.html` im Browser öffnen (Doppelklick genügt, kein Server, keine Installation). Ein kurzes Interview
 fragt Schule, Datenschutzbeauftragte/n, Betriebsmodell und Einstellungen ab; daraus entstehen Word-Dokumente.
-Im Generator: **ondisos** (Online-Schulanmeldung) und **VertretungsFlow** (Abwesenheitsmeldungen von Lehrkräften).
+Im Generator: **ondisos** (Online-Schulanmeldung), **VertretungsFlow** (Abwesenheitsmeldungen von Lehrkräften) und
+**WalletStudentID** (digitaler Schülerausweis mit Student-ID-portal, inkl. Einwilligungsvorlage).
 Angaben zu Schule, DSB und Schulträger gelten für alle Werkzeuge; die übrigen Antworten merkt sich der Generator je Werkzeug.
 
 | Dokument | Zweck |
@@ -50,10 +51,11 @@ Muster von VertretungsFlow (ohne Formulare) oder ondisos (mit Formularanalyse) s
 - [grundlagen/vwv-und-km-vorlagen.md](grundlagen/vwv-und-km-vorlagen.md): VwV „Datenschutz an öffentlichen Schulen“, KM-Vorlagen, Löschfristen, welche AVV-Vorlage wann (gilt für alle Werkzeuge)
 - [tools/ondisos/fakten.md](tools/ondisos/fakten.md): datenschutzrelevante Fakten zu ondisos (Grundlage der Textbausteine)
 - [tools/vertretungsflow/fakten.md](tools/vertretungsflow/fakten.md): datenschutzrelevante Fakten zu VertretungsFlow v1.1.0
+- [tools/walletstudentid/fakten.md](tools/walletstudentid/fakten.md): datenschutzrelevante Fakten zu WalletStudentID, Student-ID-portal und Student-ID-Kortpress
 - [quellen/](quellen/): Textauszüge der KM-Dokumente und die Muster-AVV-DOCX des Staatlichen Schulamts
 
-Werkzeuge der Suite (Stand 16.12.2026): ondisos und VertretungsFlow (im Generator), WalletStudentID (mit Student-ID-portal
-und Student-ID-Kortpress), E-komo-mai, OpenBrowserSignage, SelfServices, ASV-Zeugnis-Archiv, asv-exporter.
+Werkzeuge der Suite (Stand 16.12.2026): ondisos, VertretungsFlow und WalletStudentID (mit Student-ID-portal
+und Student-ID-Kortpress; im Generator), E-komo-mai, OpenBrowserSignage, SelfServices, ASV-Zeugnis-Archiv, asv-exporter.
 
 ## Vor einer Veröffentlichung prüfen
 

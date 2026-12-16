@@ -36,9 +36,11 @@
     /**
      * Betrieb von Server, Webserver, Mail und Fernwartung → Auftragsverarbeiter (gleiches Fragenschema in allen
      * Werkzeugen: backend_betreiber, website_betreiber, mail_betreiber, fernwartung …).
+     * `weitere(sammler)` trägt werkzeugeigene Auftragsverarbeiter zuerst ein.
      */
-    DSV.standardAuftragsverarbeiter = (a, t) => {
+    DSV.standardAuftragsverarbeiter = (a, t, weitere) => {
         const s = DSV.avSammler(a);
+        if (weitere) weitere(s);
         const backendName = () => [W(a, 'backend_name', 'Name des Betreibers'), W(a, 'backend_anschrift', 'Anschrift des Betreibers')];
         if (a.backend_betreiber === 'schultraeger') s.traeger(t.backend, t.backendUmfang);
         if (a.backend_betreiber === 'medienzentrum') s.hinzu('backend', ...backendName(), 'km-schultraeger', t.backend, t.backendUmfang);
