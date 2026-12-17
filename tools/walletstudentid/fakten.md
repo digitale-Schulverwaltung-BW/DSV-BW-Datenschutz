@@ -4,6 +4,35 @@ Erhoben am 16.12.2026 aus dem Code. Stand: WalletStudentID `v2.0-164-g629b975` (
 `1.0.0-31-g792abe2` (29.07.2026), Student-ID-Kortpress (27.03.2026, abgelöst). `WalletStudentID-ui` ist ein
 aufgegebener Vorläufer und wird nicht betrachtet. Belege als `Repository:Datei:Zeile`.
 
+Die Abschnitte unten beschreiben diese alten Stände; die Änderungen der neuen Versionen stehen im nächsten
+Abschnitt. Der Generator fragt die Version ab (`portal_version`, `wallet_version`).
+
+## Änderungen in Student-ID-portal 1.1.0 (`9c244a1`) und WalletStudentID `a9b234f` (17.12.2026)
+
+Student-ID-portal 1.1.0 (geprüft mit PHP 8.3 im Container gegen eine Test-CSV):
+
+- Prüfseite ohne Geburtsdatum; internal liefert nur Initialen (und das Geburtsdatum für die Registrierung).
+- Geburtsdatum-Abfrage: nach 5 Fehlversuchen je ID und Stunde gesperrt (Zähler in einer Datei im Temp-Ordner bzw.
+  als WordPress-Transient); im WordPress-Plugin für neue Installationen voreingestellt.
+- Austrittsdatum geprüft: Ausgetretene sind bei Prüfung und Registrierung ungültig, werden nicht verlängert.
+  Admin-Aktion „Ausweise Ausgetretener sperren“; Löschen auch für IDs, die nicht mehr in der CSV stehen.
+- `validLong()` ohne festes Datum.
+- `PORTAL_KEY`: gemeinsamer Schlüssel (Header `X-Portal-Key`), sonst 403 auf allen Routen außer `/admin` –
+  betrifft auch `/lookup` und `/ID/{email}`.
+- `ADMIN_CIDR` leer = nur 127.0.0.1; Admin-Aktionen nur per POST mit CSRF-Token.
+- Logs ohne Antwortinhalte; `.htaccess` sperrt `*.log`; WordPress protokolliert nur bei `WP_DEBUG`.
+- Datenschutz-Link konfigurierbar (`PRIVACY_URL` bzw. Plugin-Einstellung); `head.html`/`foot.html` des
+  eigenständigen Frontends verweisen weiter auf hhs.karlsruhe.de (Vorlage, von der Schule anzupassen).
+
+WalletStudentID nach v2.0:
+
+- Sperren überschreibt bei Google Header („Ungültig“), Subheader, Textfelder und Barcode
+  (`voidedGoogleObjectPatch()`); abgelaufene Ausweise behalten ihre Daten bei Google (nur `EXPIRED`).
+- `GET /v1/passes`: ID, external_id, Status (für Verlängern und Sperren im Portal).
+- Request-Log ohne `token`; Container als Benutzer `node`; Postgres ohne veröffentlichten Port, Passwort aus
+  `POSTGRES_PASSWORD`; App auf 127.0.0.1:3000; Verwaltungsoberfläche ohne Google Fonts.
+- Unverändert: Verwaltungsanmeldung per API-Schlüssel, `/docs` ohne Anmeldung, RLS wirkungslos, keine Log-Rotation.
+
 ## Bausteine und Datenfluss
 
 - **Student-ID-portal** (Schule):
@@ -111,5 +140,6 @@ aufgegebener Vorläufer und wird nicht betrachtet. Belege als `Repository:Datei:
 - Auftragsverarbeitung: Betreiber des Wallet-Servers (sofern nicht die Schule selbst); Rolle von Google
   (Auftragsverarbeiter oder eigener Verantwortlicher) und Drittlandübermittlung mit der/dem DSB klären.
 - DSFA: Kopie des Ausweises über die Prüfseite, fehlende Sperre bei Austritt, Daten bei Google, offener interner
-  Server.
+  Server – mit den neuen Versionen deutlich geringer; offen bleiben Daten abgelaufener Ausweise bei Google und die
+  Admin-Seite ohne Login.
 - Code-Befunde gehören als Hinweise in die Prüfliste; Behebung in den Repositories.

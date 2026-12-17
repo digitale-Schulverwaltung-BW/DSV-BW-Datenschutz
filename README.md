@@ -54,7 +54,7 @@ Muster von VertretungsFlow (ohne Formulare) oder ondisos (mit Formularanalyse) s
 - [tools/walletstudentid/fakten.md](tools/walletstudentid/fakten.md): datenschutzrelevante Fakten zu WalletStudentID, Student-ID-portal und Student-ID-Kortpress
 - [quellen/](quellen/): Textauszüge der KM-Dokumente und die Muster-AVV-DOCX des Staatlichen Schulamts
 
-Werkzeuge der Suite (Stand 16.12.2026): ondisos, VertretungsFlow und WalletStudentID (mit Student-ID-portal
+Werkzeuge der Suite (Stand 17.12.2026): ondisos, VertretungsFlow und WalletStudentID (mit Student-ID-portal
 und Student-ID-Kortpress; im Generator), E-komo-mai, OpenBrowserSignage, SelfServices, ASV-Zeugnis-Archiv, asv-exporter.
 
 ## Vor einer Veröffentlichung prüfen
