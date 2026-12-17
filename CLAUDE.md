@@ -50,6 +50,8 @@ Nach dem Push prüfen: `for u in $(git remote get-url --all --push all); do git 
 
 - Noch nicht im Generator: E-komo-mai, OpenBrowserSignage, SelfServices, ASV-Zeugnis-Archiv, asv-exporter
   (Repositories liegen neben diesem Ordner).
+- VertretungsFlow: Der Generator fragt „v1.2.0 oder neuer“; die Änderungen (`0ab0d88`) liegen noch auf dem Branch
+  `fix/datenschutz-audit`, Release v1.2.0 steht aus.
 - Student-ID-portal 1.1.0 (`9c244a1`): Versionsnummer im Plugin, Release-Tag fehlt. Das mitgelieferte
   Fat-Free-Framework läuft nicht unter PHP 8.6 („Invalid opcode“ in `lib/base.php`); geprüft wurde mit PHP 8.3.
 - WalletStudentID: Abgelaufene Ausweise behalten ihre Daten bei Google (nur beim Sperren überschrieben).

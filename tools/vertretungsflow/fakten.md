@@ -3,6 +3,30 @@
 Erhoben am 16.12.2026 aus dem Code, Release v1.1.0 (Commit 31328dc). Belege als `Datei:Zeile` im
 VertretungsFlow-Repository.
 
+Die Abschnitte unten beschreiben v1.1.0. Was sich danach geändert hat, steht im nächsten Abschnitt; der Generator
+fragt die Version ab (`vf_version`: „v1.2.0 oder neuer“ / „v1.1.0 oder älter“).
+
+## Änderungen bis v1.2.0 (Commits f0dd0fb, d012574, 0ab0d88; geprüft am 17.12.2026)
+
+Die Entscheidungen dokumentiert das Repository in `docs/DATENSCHUTZ.md`.
+
+- Grund „Krank“ entfernt; Altdaten bleiben lesbar, bis die Löschung sie entfernt. React/ReactDOM nicht mehr von
+  unpkg.com.
+- E-Mails ohne Grund: Name (auch im Betreff), Zeitraum, Link. Rückfragen und Antworten weiter im Wortlaut.
+- Hinweis „keine Gesundheitsangaben / keine Atteste“ an allen Freitext- und Upload-Feldern.
+- Protokolle: Personen nur als Benutzer-ID; keine E-Mail-Adressen, Betreffzeilen, Original-Dateinamen. Audit-Log
+  mit Benutzername und Rollenänderung; bei geänderter E-Mail/Name nur die Tatsache.
+- Inaktive Benutzer: `users.last_seen_at` (Migration 010, Bestand auf Migrationszeitpunkt, Aktualisierung bei der
+  Anmeldung höchstens täglich). Der nächtliche Lauf löscht Benutzer nach `ABSENCE_RETENTION_DAYS` ohne Anmeldung,
+  sobald keine Abwesenheit und keine Nachricht mehr auf sie verweist (`backend/app/services/user_cleanup_service.py`).
+- CSRF: eigener `rest_authentication_errors`-Filter entfernt; Proxy-Routen nur mit REST-Nonce
+  (`wordpress-plugin/includes/class-api-proxy.php:20`), Download-Links mit `_wpnonce`.
+- Tabelle `notifications` entfernt (Migration 009); Migrationen laufen beim Start automatisch.
+- **Entscheidung:** Abteilungsleitungen sehen weiter alle Abwesenheiten der Schule (Lehrkräfte in mehreren
+  Abteilungen, abteilungsübergreifende Koordination; Abteilungen gibt es im Datenmodell nicht). Eine Beschränkung
+  wäre ein konfigurierbares Feature. Im Generator daher kein Software-Mangel, sondern begründete Maßnahme im Risiko.
+- Unverändert: Backend spricht HTTP, Port im Produktions-Setup auf allen Schnittstellen (Reverse-Proxy/Firewall).
+
 ## Zweck und Ablauf
 
 - Lehrkräfte melden geplante Abwesenheiten; VertretungsFlow holt die betroffenen Stunden aus WebUntis, die Lehrkraft

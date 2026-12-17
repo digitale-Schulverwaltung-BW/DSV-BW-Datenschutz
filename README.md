@@ -50,7 +50,7 @@ Muster von VertretungsFlow (ohne Formulare) oder ondisos (mit Formularanalyse) s
 
 - [grundlagen/vwv-und-km-vorlagen.md](grundlagen/vwv-und-km-vorlagen.md): VwV „Datenschutz an öffentlichen Schulen“, KM-Vorlagen, Löschfristen, welche AVV-Vorlage wann (gilt für alle Werkzeuge)
 - [tools/ondisos/fakten.md](tools/ondisos/fakten.md): datenschutzrelevante Fakten zu ondisos (Grundlage der Textbausteine)
-- [tools/vertretungsflow/fakten.md](tools/vertretungsflow/fakten.md): datenschutzrelevante Fakten zu VertretungsFlow v1.1.0
+- [tools/vertretungsflow/fakten.md](tools/vertretungsflow/fakten.md): datenschutzrelevante Fakten zu VertretungsFlow v1.1.0 und den Änderungen in v1.2.0
 - [tools/walletstudentid/fakten.md](tools/walletstudentid/fakten.md): datenschutzrelevante Fakten zu WalletStudentID, Student-ID-portal und Student-ID-Kortpress
 - [quellen/](quellen/): Textauszüge der KM-Dokumente und die Muster-AVV-DOCX des Staatlichen Schulamts
 
@@ -62,7 +62,7 @@ und Student-ID-Kortpress; im Generator), E-komo-mai, OpenBrowserSignage, SelfSer
 - Geltung der VwV vom 4.7.2019.
 - E-Mail-Adresse des LfDI (`js/gemeinsam.js`, `DSV.LFDI`); die Anschrift Heilbronner Straße 35 gilt seit 22.12.2025.
 - VertretungsFlow (Beschäftigtendaten): Rechtsgrundlage Art. 6 Abs. 1 Buchst. c/e, Art. 88 DSGVO i. V. m. § 15 LDSG
-  (`DSV.RECHTSGRUNDLAGE_BESCHAEFTIGTE`; Art. 9 Abs. 2 Buchst. b nur noch bei v1.1.0 mit Grund „Krank“ oder erlaubten
+  (`DSV.RECHTSGRUNDLAGE_BESCHAEFTIGTE`; Art. 9 Abs. 2 Buchst. b nur noch bis v1.1.0 mit Grund „Krank“ oder erlaubten
   Attesten) sowie die Mitbestimmung des Personalrats nach LPVG mit der/dem DSB bzw. der Personalverwaltung abstimmen.
 - Die Texte sind Entwürfe ohne Rechtsberatung; die Schule verantwortet sie mit ihrer/ihrem Datenschutzbeauftragten.
 

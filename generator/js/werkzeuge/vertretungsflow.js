@@ -1,5 +1,5 @@
 // VertretungsFlow: Abwesenheitsmeldungen von Lehrkräften mit WebUntis-Anbindung.
-// Fakten: ../../tools/vertretungsflow/fakten.md (Stand Release v1.1.0)
+// Fakten: ../../tools/vertretungsflow/fakten.md (Release v1.1.0, Datenschutz-Änderungen v1.2.0)
 (function (root) {
     'use strict';
 
@@ -10,7 +10,6 @@
 
     const JA = [{ wert: 'ja', text: 'Ja' }, { wert: 'nein', text: 'Nein' }];
     const JA_UNBEKANNT = [...JA, { wert: 'unbekannt', text: 'Weiß nicht' }];
-    const VERSION = 'v1.1.0';            // Stand der Code-Befunde (Rollen, Mails, Logs)
 
     const fragen = [
         {
@@ -66,16 +65,16 @@
             fragen: [
                 { id: 'vf_version', frage: 'Welche Version von VertretungsFlow ist installiert?', typ: 'auswahl', standard: 'aktuell',
                     optionen: [
-                        { wert: 'aktuell', text: 'Neuer als v1.1.0 (ohne Grund „Krank“, ohne unpkg.com)' },
-                        { wert: 'alt', text: 'v1.1.0 oder älter (mit Grund „Krank“, lädt von unpkg.com)' },
+                        { wert: 'aktuell', text: 'v1.2.0 oder neuer' },
+                        { wert: 'alt', text: 'v1.1.0 oder älter' },
                     ],
-                    hilfe: 'VertretungsFlow ist für geplante Abwesenheiten da; Krankmeldungen laufen über den Dienstweg. Nach v1.1.0 gibt es den Grund „Krank“ (ein Gesundheitsdatum, Art. 9 DSGVO) nicht mehr, und das Plugin lädt keine Programmteile mehr von unpkg.com.' },
+                    hilfe: 'VertretungsFlow ist für geplante Abwesenheiten da; Krankmeldungen laufen über den Dienstweg. Ab v1.2.0 gibt es den Grund „Krank“ (ein Gesundheitsdatum, Art. 9 DSGVO) nicht mehr, das Plugin lädt nichts von unpkg.com, die E-Mails nennen keinen Grund, die Protokolle führen Personen nur als ID, inaktive Benutzer werden automatisch gelöscht, und die Proxy-Routen sind gegen CSRF geschützt. Die Version steht in WordPress unter Plugins.' },
                 { id: 'atteste_erlaubt', frage: 'Dürfen Anhänge ärztliche Bescheinigungen enthalten?', typ: 'auswahl', optionen: JA, standard: 'nein',
                     hilfe: 'Anhänge sind bei jedem Grund möglich. Atteste gehören in die Personalakte, nicht in VertretungsFlow.' },
                 { id: 'rollen_personen', frage: 'Wer hat welche Rolle?', typ: 'textarea',
                     standard: 'Admin: Schulleitung und Stellvertretung. Planung: Vertretungsplanung. Abteilungsleitung: Abteilungsleiterinnen und Abteilungsleiter. Lehrkraft: alle übrigen Lehrkräfte.' },
                 { id: 'abteilungsleitung_rolle', frage: 'Haben Abteilungsleitungen die Rolle „Abteilungsleitung“?', typ: 'auswahl', optionen: JA, standard: 'ja',
-                    hilfe: 'Diese Rolle sieht in v1.1.0 alle Abwesenheiten der Schule mit Grund, nicht nur die der eigenen Abteilung.' },
+                    hilfe: 'Diese Rolle sieht bewusst alle Abwesenheiten der Schule mit Grund: Viele Lehrkräfte unterrichten in mehreren Abteilungen, und die Abteilungen koordinieren die Vertretung gemeinsam. Abteilungen kennt VertretungsFlow deshalb nicht.' },
                 { id: 'zwei_faktor', frage: 'Ist für die WordPress-Anmeldung Zwei-Faktor-Authentifizierung eingerichtet?', typ: 'auswahl', standard: 'nein',
                     optionen: [{ wert: 'alle', text: 'Für alle Konten' }, { wert: 'admin', text: 'Nur für Administratoren und Leitungsrollen' }, { wert: 'nein', text: 'Nein' }] },
                 { id: 'personalrat', frage: 'Ist der Personalrat beteiligt (Dienstvereinbarung)?', typ: 'auswahl', standard: 'nein',
@@ -95,9 +94,10 @@
                 { id: 'loeschfrist_tage', frage: 'Nach wie vielen Tagen (ab Ende der Abwesenheit) werden Abwesenheiten gelöscht?', typ: 'zahl', standard: '90',
                     hilfe: 'Einstellung ABSENCE_RETENTION_DAYS (Standard 90); automatische Löschung täglich um 2 Uhr.' },
                 { id: 'log_tage', frage: 'Wie viele Tage werden die Protokolle des Servers aufbewahrt?', typ: 'zahl',
-                    hilfe: 'VertretungsFlow schreibt seine Protokolle (mit Namen, E-Mail-Adressen, Dateinamen) in das Docker-Log; ohne Rotation wachsen sie unbegrenzt.' },
+                    hilfe: 'VertretungsFlow schreibt seine Protokolle in das Docker-Log; ohne Rotation wachsen sie unbegrenzt. Ab v1.2.0 erscheinen Personen dort nur als Benutzer-ID, bis v1.1.0 mit Namen, E-Mail-Adressen und Dateinamen.' },
                 { id: 'benutzer_bereinigung', frage: 'Werden Benutzerkonten ausgeschiedener Lehrkräfte aus VertretungsFlow gelöscht?', typ: 'auswahl', optionen: JA, standard: 'nein',
-                    hilfe: 'VertretungsFlow löscht Benutzerdatensätze nicht selbst, auch nicht, wenn das WordPress-Konto gelöscht wird.' },
+                    wenn: (a) => a.vf_version === 'alt',
+                    hilfe: 'Bis v1.1.0 löscht VertretungsFlow Benutzerdatensätze nicht selbst, auch nicht, wenn das WordPress-Konto gelöscht wird. Ab v1.2.0 geschieht das automatisch.' },
             ],
         },
     ];
@@ -105,8 +105,12 @@
     // ---------- Ableitungen ----------
 
     const ja = (a, id) => a[id] === 'ja';
-    /** Ältere Versionen bieten den Grund „Krank“ noch an. */
+    /** Bis v1.1.0: Grund „Krank“, unpkg.com, Grund in Mails, Protokolle mit E-Mail-Adressen, keine Benutzerlöschung. */
     const alt = (a) => a.vf_version === 'alt';
+    const version = (a) => alt(a) ? 'v1.1.0' : 'v1.2.0';
+    /** Ab v1.2.0 löscht VertretungsFlow inaktive Benutzer selbst. */
+    const benutzerGeloescht = (a) => !alt(a) || ja(a, 'benutzer_bereinigung');
+    const ABTEILUNG_BEGRUENDUNG = 'Viele Lehrkräfte unterrichten in mehreren Abteilungen, und die Abteilungen koordinieren die Vertretung gemeinsam';
     const krank = alt;
     /** v1.1.0 lädt React/ReactDOM von unpkg.com (IP-Adresse an Dritte). */
     const unpkg = alt;
@@ -119,7 +123,7 @@
             web: 'Betrieb des WordPress-Servers, über den sich die Beschäftigten anmelden und VertretungsFlow nutzen',
             webUmfang: 'alle Anfragen laufen über den WordPress-Server; dort liegen Benutzerkonten, Rolle und WebUntis-Kürzel',
             mail: 'Zustellung der Benachrichtigungs-E-Mails',
-            mailUmfang: 'E-Mails mit Name, Grund und Zeitraum der Abwesenheit sowie Rückfragen im Wortlaut',
+            mailUmfang: `E-Mails mit Name${alt(a) ? ', Grund' : ''} und Zeitraum der Abwesenheit sowie Rückfragen im Wortlaut`,
             wartung: 'Fernwartung des VertretungsFlow-Servers',
         });
     }
@@ -133,7 +137,9 @@
             ['Begründungen und Nachrichten', 'Freitext-Begründung (bei Privat/Sonstiges Pflicht), Bemerkungen an Schulleitung und Planung, Rückfragen und Antworten', 3],
             ['Betroffener Unterricht', 'Datum, Stunde, Fach, Klasse, Raum, Vertretungshinweis (keine Schülerdaten)', 1],
             ['Anhänge', 'z. B. Einladung zur Fortbildung, Programm einer Exkursion' + (ja(a, 'atteste_erlaubt') ? ', ärztliche Bescheinigungen' : ''), ja(a, 'atteste_erlaubt') ? 4 : 3],
-            ['Technische Daten', 'Protokolleinträge (Zeitpunkt, Benutzer, Aktion, Dateinamen von Anhängen), Empfänger und Betreff versandter E-Mails', 2],
+            ['Technische Daten', alt(a)
+                ? 'Protokolleinträge (Zeitpunkt, Benutzer, Aktion, Dateinamen von Anhängen), Empfänger und Betreff versandter E-Mails'
+                : 'Protokolleinträge (Zeitpunkt, Benutzer-ID, Aktion); Audit-Log der Benutzerverwaltung mit Benutzername und Rollenänderung; Zeitpunkt der letzten Anmeldung', 2],
         ];
     }
 
@@ -147,7 +153,9 @@
         return [
             ['Abwesenheiten mit betroffenen Stunden, Nachrichten und Anhängen', `${tage(a, 'loeschfrist_tage', 90)} Tage nach Ende der Abwesenheit, automatisch (täglich).`],
             ['Anhänge', 'Sofort, sobald die Vertretungsplanung die Abwesenheit als „eingetragen“ markiert; sonst mit der Abwesenheit.'],
-            ['Benutzerdaten', ja(a, 'benutzer_bereinigung') ? 'Nach Ausscheiden der Lehrkraft, durch die Administration.' : L('Benutzerkonten ausgeschiedener Lehrkräfte werden nicht gelöscht – Verfahren festlegen')],
+            ['Benutzerdaten', !alt(a)
+                ? `Automatisch ${tage(a, 'loeschfrist_tage', 90)} Tage nach der letzten Anmeldung, sobald keine Abwesenheit und keine Nachricht mehr auf die Person verweist. Das WordPress-Konto verwaltet die Schule gesondert.`
+                : (ja(a, 'benutzer_bereinigung') ? 'Nach Ausscheiden der Lehrkraft, durch die Administration.' : L('Benutzerkonten ausgeschiedener Lehrkräfte werden nicht gelöscht – Verfahren festlegen'))],
             ['Benachrichtigungs-E-Mails', 'Bei den Empfängern löschen, sobald die Abwesenheit erledigt ist.'],
             ['Protokolle des Servers', a.log_tage ? `${a.log_tage} Tage.` : L('Log-Rotation einrichten und Frist eintragen')],
             ['Datensicherungen', `${tage(a, 'backup_tage', 30)} Tage.`],
@@ -156,12 +164,12 @@
 
     function empfaenger(a) {
         const z = [
-            ['Innerhalb der Schule', `Die gemeldete Abwesenheit sehen die Lehrkraft selbst sowie alle Personen mit den Rollen Admin, Planung${a.abteilungsleitung_rolle !== 'nein' ? ' und Abteilungsleitung' : ''} – in v1.1.0 schulweit, nicht nur für die eigene Abteilung. ${W(a, 'rollen_personen', 'Rollenvergabe')}`],
-            ['E-Mail-Benachrichtigungen', `Bei Einreichung an Planung und Admins${a.abteilungsleitung_rolle !== 'nein' ? ' (optional Abteilungsleitungen)' : ''} mit Name, Grund und Zeitraum; Rückfragen und Antworten im Wortlaut an die Beteiligten.`],
+            ['Innerhalb der Schule', `Die gemeldete Abwesenheit sehen die Lehrkraft selbst sowie alle Personen mit den Rollen Admin, Planung${a.abteilungsleitung_rolle !== 'nein' ? ' und Abteilungsleitung' : ''}, jeweils schulweit${a.abteilungsleitung_rolle !== 'nein' ? ` (bewusst: ${ABTEILUNG_BEGRUENDUNG})` : ''}. ${W(a, 'rollen_personen', 'Rollenvergabe')}`],
+            ['E-Mail-Benachrichtigungen', `Bei Einreichung an Planung und Admins${a.abteilungsleitung_rolle !== 'nein' ? ' (optional Abteilungsleitungen)' : ''} mit ${alt(a) ? 'Name, Grund und Zeitraum' : 'Name, Zeitraum und Link zur Meldung (ohne Grund)'}; Rückfragen und Antworten im Wortlaut an die Beteiligten.`],
         ];
         for (const av of auftragsverarbeiter(a)) z.push([`Auftragsverarbeiter: ${av.name}`, DSV.aufzaehlung(av.aufgaben) + '.']);
         z.push(['Untis GmbH (WebUntis)', 'Keine Übermittlung von Abwesenheiten: VertretungsFlow liest nur den Stundenplan der Lehrkraft aus WebUntis.']);
-        if (unpkg(a)) z.push(['unpkg.com (Content-Delivery-Netz)', `Beim Aufruf von VertretungsFlow lädt der Browser Programmbibliotheken von unpkg.com; dabei wird die IP-Adresse der Lehrkraft übertragen (${VERSION}).`]);
+        if (unpkg(a)) z.push(['unpkg.com (Content-Delivery-Netz)', `Beim Aufruf von VertretungsFlow lädt der Browser Programmbibliotheken von unpkg.com; dabei wird die IP-Adresse der Lehrkraft übertragen (bis v1.1.0).`]);
         z.push(['Weitere Empfänger', 'Keine.']);
         return z;
     }
@@ -223,13 +231,13 @@
             { t: 'h2', text: '5. Wer die Daten sieht' },
             { t: 'ul', items: [
                 'Sie selbst: Ihre eigenen Meldungen.',
-                `Schulleitung, Vertretungsplanung${a.abteilungsleitung_rolle !== 'nein' ? ' und Abteilungsleitungen' : ''}: alle Meldungen der Schule mit Grund und Zeitraum.`,
-                'Benachrichtigungen per E-Mail mit Ihrem Namen, dem Grund und dem Zeitraum gehen an die Vertretungsplanung und die Schulleitung' + (a.abteilungsleitung_rolle !== 'nein' ? ', ggf. an die Abteilungsleitungen' : '') + '.',
+                `Schulleitung, Vertretungsplanung${a.abteilungsleitung_rolle !== 'nein' ? ' und Abteilungsleitungen' : ''}: alle Meldungen der Schule mit Grund und Zeitraum${a.abteilungsleitung_rolle !== 'nein' ? ` (die Abteilungsleitungen bewusst schulweit, da viele Lehrkräfte in mehreren Abteilungen unterrichten)` : ''}.`,
+                `Benachrichtigungen per E-Mail mit Ihrem Namen, ${alt(a) ? 'dem Grund und dem Zeitraum' : 'dem Zeitraum und einem Link (ohne Grund)'} gehen an die Vertretungsplanung und die Schulleitung` + (a.abteilungsleitung_rolle !== 'nein' ? ', ggf. an die Abteilungsleitungen' : '') + '.',
                 ...avs.map((x) => `${x.name} (Auftragsverarbeiter): ${DSV.aufzaehlung(x.aufgaben)}.`),
                 ...(unpkg(a) ? ['Beim Aufruf lädt Ihr Browser Programmbibliotheken vom Dienst unpkg.com; dieser erhält dabei Ihre IP-Adresse.'] : []),
             ] },
             { t: 'h2', text: '6. Speicherdauer' },
-            { t: 'p', text: `Abwesenheiten werden ${tage(a, 'loeschfrist_tage', 90)} Tage nach ihrem Ende automatisch gelöscht, mit allen Nachrichten und Anhängen. Anhänge werden schon gelöscht, sobald die Vertretung eingetragen ist. Aus Datensicherungen verschwinden die Daten nach höchstens ${tage(a, 'backup_tage', 30)} Tagen.` },
+            { t: 'p', text: `Abwesenheiten werden ${tage(a, 'loeschfrist_tage', 90)} Tage nach ihrem Ende automatisch gelöscht, mit allen Nachrichten und Anhängen. Anhänge werden schon gelöscht, sobald die Vertretung eingetragen ist.${alt(a) ? '' : ` Ihr Benutzerdatensatz in VertretungsFlow wird ${tage(a, 'loeschfrist_tage', 90)} Tage nach Ihrer letzten Anmeldung gelöscht, sobald keine Meldung mehr auf Sie verweist.`} Aus Datensicherungen verschwinden die Daten nach höchstens ${tage(a, 'backup_tage', 30)} Tagen.` },
             { t: 'h2', text: '7. Ihre Rechte' },
             ...DSV.rechteBloecke(a, false),
             { t: 'p', text: 'Ihre Rechte gegenüber dem Personalrat und aus einer Dienstvereinbarung bleiben unberührt.' },
@@ -243,17 +251,19 @@
         const avs = auftragsverarbeiter(a);
         return [
             ...DSV.kopf('Technische und organisatorische Maßnahmen', 'VertretungsFlow – Anlage zum Verzeichnis von Verarbeitungstätigkeiten (Nr. 7) und Anlage 2 zu Auftragsverarbeitungsverträgen', a),
-            { t: 'note', text: DSV.ENTWURF_HINWEIS + ` Die Maßnahmen der Software sind aus VertretungsFlow ${VERSION} belegt; Maßnahmen des Betreibers bitte mit ihm abgleichen.` },
+            { t: 'note', text: DSV.ENTWURF_HINWEIS + ` Die Maßnahmen der Software sind aus VertretungsFlow ${version(a)} belegt; Maßnahmen des Betreibers bitte mit ihm abgleichen.` },
             { t: 'h2', text: 'Vertraulichkeit (Art. 32 Abs. 1 Buchst. b DSGVO)' },
             ...abschnitt('Zutrittskontrolle', [a.server_standort || L('Standort des Servers und Sicherung des Raums')]),
             ...abschnitt('Zugangskontrolle', [
                 'Anmeldung ausschließlich über das WordPress-Konto der Beschäftigten; VertretungsFlow speichert keine eigenen Passwörter.',
                 zweiFaktor ? `Zwei-Faktor-Authentifizierung ${zweiFaktor}.` : '',
                 'Der Server nimmt Anfragen nur vom WordPress-Server an, der sich mit einem geheimen Schlüssel ausweist; Begrenzung der Anfragen je Endpunkt.',
+                alt(a) ? '' : 'Die Anfragen aus dem Browser an WordPress brauchen neben der Anmeldung ein gültiges Formular-Token (REST-Nonce, Schutz vor untergeschobenen Anfragen).',
                 a.netzsegment === 'ja' ? 'Der Server ist per Firewall nur vom WordPress-Server erreichbar; die Datenbank ist nicht von außen erreichbar.' : L('Erreichbarkeit des Servers auf den WordPress-Server beschränken'),
             ]),
             ...abschnitt('Zugriffskontrolle', [
-                'Rollen: Lehrkraft (nur eigene Meldungen), Abteilungsleitung (Genehmigung), Planung (Genehmigung und Eintragen), Admin. Rollen vergibt die WordPress-Administration.',
+                'Rollen: Lehrkraft (nur eigene Meldungen), Abteilungsleitung (Genehmigung), Planung (Genehmigung und Eintragen), Admin. Rollen vergibt die WordPress-Administration.'
+                    + (a.abteilungsleitung_rolle !== 'nein' ? ` Die Abteilungsleitungen sehen bewusst alle Meldungen der Schule: ${ABTEILUNG_BEGRUENDUNG}.` : ''),
                 `Rollenvergabe: ${W(a, 'rollen_personen', 'Rollenvergabe')}`,
                 'Anhänge werden unter zufälligen Dateinamen gespeichert und nur über die Anwendung an Berechtigte ausgeliefert; zugelassen sind PDF, JPG und PNG.',
             ]),
@@ -266,6 +276,7 @@
             ...abschnitt('Eingabekontrolle', [
                 'Genehmigung, Ablehnung und Eintragung werden mit Person und Zeitpunkt gespeichert und protokolliert; Änderungen nach der Genehmigung werden den Beteiligten gemeldet.',
                 'Hochladen und Löschen von Anhängen wird protokolliert.',
+                alt(a) ? '' : 'Die Protokolle führen Personen nur als Benutzer-ID, ohne E-Mail-Adressen, Mail-Betreffzeilen und Dateinamen; bei geänderten Namen oder E-Mail-Adressen wird nur die Änderung festgehalten.',
             ]),
             { t: 'h2', text: 'Verfügbarkeit und Belastbarkeit (Art. 32 Abs. 1 Buchst. b und c DSGVO)' },
             ...abschnitt('Verfügbarkeitskontrolle', [
@@ -286,7 +297,9 @@
             ...abschnitt('Datenschutzfreundliche Voreinstellungen (Art. 25 Abs. 2 DSGVO)', [
                 `Automatische Löschung von Abwesenheiten ${tage(a, 'loeschfrist_tage', 90)} Tage nach ihrem Ende; Anhänge schon beim Eintragen.`,
                 'Aus WebUntis werden nur die für die Vertretung nötigen Stundenplandaten übernommen; keine Schülerdaten.',
-                'Begründungen werden nicht per E-Mail versandt; Anhänge nie.',
+                alt(a) ? 'Begründungen werden nicht per E-Mail versandt; Anhänge nie.' : 'E-Mails nennen weder Grund noch Begründung; Anhänge werden nie verschickt.',
+                alt(a) ? '' : `Benutzerdatensätze werden ${tage(a, 'loeschfrist_tage', 90)} Tage nach der letzten Anmeldung automatisch gelöscht.`,
+                alt(a) ? '' : 'Freitext- und Upload-Felder weisen darauf hin, dass Gesundheitsangaben und Atteste nicht hineingehören.',
             ]),
             ...abschnitt('Auftragskontrolle', [
                 avs.length ? `Auftragsverarbeitungsverträge nach Art. 28 DSGVO mit: ${DSV.aufzaehlung(avs.map((x) => x.name))}.` : 'Keine Auftragsverarbeitung: Die Schule betreibt alle Komponenten selbst.',
@@ -308,12 +321,12 @@
             kategorien: (av) => {
                 const m = new Map([['Personendaten', ['Name, Rolle, WebUntis-Kürzel']], ['Kommunikationsdaten', ['dienstliche E-Mail-Adresse']]]);
                 if (av.schluessel === 'mail') {
-                    m.set('Inhaltsdaten', ['Grund und Zeitraum der Abwesenheit, Rückfragen und Antworten im Wortlaut']);
+                    m.set('Inhaltsdaten', [(alt(a) ? 'Grund und Zeitraum' : 'Zeitraum') + ' der Abwesenheit, Rückfragen und Antworten im Wortlaut']);
                 } else if (av.schluessel !== 'hoster') {
                     m.set('Arbeitszeitdaten', ['Abwesenheiten mit Zeitraum, Grund und Status; betroffene Unterrichtsstunden']);
                     m.set('Inhaltsdaten', ['Begründungen, Bemerkungen, Nachrichten, Anhänge']);
                     if (gesundheit(a)) m.set('Besondere Kategorien personenbezogener Daten nach Art. 9 Abs. 1 DSGVO', ['Gesundheit: Grund „Krank“' + (ja(a, 'atteste_erlaubt') ? ', ärztliche Bescheinigungen' : '')]);
-                    m.set('Technische Daten', ['Protokolle (Zeitpunkt, Benutzer, Aktion)']);
+                    m.set('Technische Daten', [alt(a) ? 'Protokolle (Zeitpunkt, Benutzer, Aktion)' : 'Protokolle (Zeitpunkt, Benutzer-ID, Aktion), letzte Anmeldung']);
                 } else {
                     m.set('Zugangsdaten', ['WordPress-Benutzerkonten der Beschäftigten']);
                     m.set('Technische Daten', ['Zugriffsprotokolle des Webservers (IP-Adresse, Zeitpunkt)']);
@@ -339,17 +352,27 @@
                 ereignis: `Einsicht ohne Zuständigkeit: ${a.abteilungsleitung_rolle !== 'nein' ? 'Abteilungsleitungen, ' : ''}Planung und Admins sehen alle Abwesenheiten der Schule mit Grund`,
                 schaden: 'Gründe von Abwesenheiten werden mehr Personen bekannt als nötig',
                 schwere: s, w0: a.abteilungsleitung_rolle !== 'nein' ? 4 : 3,
-                massnahmen: ['Leitungsrollen nur an die zuständigen Personen vergeben', 'Verpflichtung auf Vertraulichkeit'],
-                offen: a.abteilungsleitung_rolle !== 'nein' ? ['Rolle „Abteilungsleitung“ nur vergeben, wenn nötig; Software-Änderung: Sicht auf die eigene Abteilung beschränken'] : [],
-                w1: a.abteilungsleitung_rolle !== 'nein' ? 3 : 2,
+                massnahmen: ['Leitungsrollen nur an die zuständigen Personen vergeben', 'Verpflichtung auf Vertraulichkeit',
+                    a.abteilungsleitung_rolle !== 'nein' ? `Schulweite Sicht der Abteilungsleitungen begründet: ${ABTEILUNG_BEGRUENDUNG}` : ''].filter(Boolean),
+                offen: [a.abteilungsleitung_rolle !== 'nein' ? 'Rolle „Abteilungsleitung“ nur an Personen vergeben, die Vertretungen koordinieren' : '',
+                    krank(a) ? 'Update auf v1.2.0 (Grund „Krank“ entfällt)' : ''].filter(Boolean),
+                // bis v1.1.0 sehen die Leitungsrollen schulweit auch den Grund „Krank“
+                w1: krank(a) && a.abteilungsleitung_rolle !== 'nein' ? 3 : 2,
             },
-            {
+            alt(a) ? {
                 ereignis: `Grund der Abwesenheit (z. B. „${krank(a) ? 'Krankheit' : 'Privat'}“) in E-Mails an mehrere Empfänger`,
                 schaden: 'Offenlegung über Postfächer, Weiterleitungen, unverschlüsselten Versand',
                 schwere: s, w0: 3,
                 massnahmen: ['Nur dienstliche Adressen als Empfänger', 'Keine Begründungen und keine Anhänge in den Mails', a.mail_tls === 'ja' ? 'Verschlüsselter Versand (TLS)' : ''].filter(Boolean),
-                offen: [a.mail_tls === 'ja' ? '' : 'Verschlüsselten Mailversand einrichten (Port 465/587)', krank(a) ? 'Update einspielen (Grund „Krank“ entfällt)' : ''].filter(Boolean),
+                offen: [a.mail_tls === 'ja' ? '' : 'Verschlüsselten Mailversand einrichten (Port 465/587)', 'Update auf v1.2.0 (E-Mails ohne Grund, Grund „Krank“ entfällt)'].filter(Boolean),
                 w1: a.mail_tls === 'ja' ? 2 : 3,
+            } : {
+                ereignis: 'Name und Zeitraum der Abwesenheit sowie Rückfragen im Wortlaut in E-Mails an mehrere Empfänger',
+                schaden: 'Offenlegung über Postfächer, Weiterleitungen, unverschlüsselten Versand',
+                schwere: 2, w0: 2,
+                massnahmen: ['Nur dienstliche Adressen als Empfänger', 'Kein Grund, keine Begründung und keine Anhänge in den Mails', 'Hinweis am Nachrichtenfeld: keine Gesundheitsangaben', a.mail_tls === 'ja' ? 'Verschlüsselter Versand (TLS)' : ''].filter(Boolean),
+                offen: a.mail_tls === 'ja' ? [] : ['Verschlüsselten Mailversand einrichten (Port 465/587)'],
+                w1: 1,
             },
             {
                 ereignis: 'Angriff auf den VertretungsFlow-Server über das Netz (Schnittstelle ohne HTTPS, Port auf allen Netzwerkschnittstellen)',
@@ -368,19 +391,21 @@
                 w1: a.personalrat === 'ja' ? 1 : 2,
             },
             {
-                ereignis: 'Daten werden länger gespeichert als nötig (Benutzerkonten, Server-Protokolle ohne Rotation, Datensicherungen)',
+                ereignis: 'Daten werden länger gespeichert als nötig (' + (alt(a) ? 'Benutzerkonten, ' : '') + 'Server-Protokolle ohne Rotation, Datensicherungen)',
                 schaden: 'Unzulässige Speicherung; größere Datenmenge bei einem Vorfall',
                 schwere: 2, w0: 3,
-                massnahmen: [`Automatische Löschung der Abwesenheiten nach ${tage(a, 'loeschfrist_tage', 90)} Tagen`, a.log_tage ? `Log-Rotation (${a.log_tage} Tage)` : '', ja(a, 'benutzer_bereinigung') ? 'Löschung der Konten ausgeschiedener Lehrkräfte' : ''].filter(Boolean),
-                offen: [a.log_tage ? '' : 'Log-Rotation des Docker-Logs einrichten', ja(a, 'benutzer_bereinigung') ? '' : 'Verfahren zum Löschen der Konten ausgeschiedener Lehrkräfte'].filter(Boolean),
-                w1: 2,
+                massnahmen: [`Automatische Löschung der Abwesenheiten nach ${tage(a, 'loeschfrist_tage', 90)} Tagen`, a.log_tage ? `Log-Rotation (${a.log_tage} Tage)` : '',
+                    alt(a) ? (ja(a, 'benutzer_bereinigung') ? 'Löschung der Konten ausgeschiedener Lehrkräfte' : '') : 'Automatische Löschung inaktiver Benutzer',
+                    alt(a) ? '' : 'Protokolle ohne E-Mail-Adressen und Dateinamen'].filter(Boolean),
+                offen: [a.log_tage ? '' : 'Log-Rotation des Docker-Logs einrichten', benutzerGeloescht(a) ? '' : 'Verfahren zum Löschen der Konten ausgeschiedener Lehrkräfte'].filter(Boolean),
+                w1: a.log_tage && benutzerGeloescht(a) ? 1 : 2,
             },
             {
                 ereignis: 'Lehrkräfte laden ärztliche Bescheinigungen oder Gesundheitsangaben hoch bzw. schreiben sie in Freitexte',
                 schaden: 'Gesundheitsdaten im Werkzeug, für Leitungsrollen sichtbar',
                 schwere: 4, w0: 3,
-                massnahmen: ['Hinweis im Datenschutzhinweis für Beschäftigte', 'Anhänge werden beim Eintragen gelöscht'],
-                offen: ['Kollegium informieren; Software-Änderung: Hinweis an Freitext- und Upload-Feldern'],
+                massnahmen: ['Hinweis im Datenschutzhinweis für Beschäftigte', 'Anhänge werden beim Eintragen gelöscht', alt(a) ? '' : 'Hinweis an allen Freitext- und Upload-Feldern'].filter(Boolean),
+                offen: alt(a) ? ['Kollegium informieren; Update auf v1.2.0 (Hinweis an Freitext- und Upload-Feldern)'] : ['Kollegium informieren'],
                 w1: ja(a, 'atteste_erlaubt') ? 3 : 2,
             },
             ...(unpkg(a) ? [{
@@ -466,7 +491,7 @@
             `**Personalrat:** ${a.personalrat === 'ja' ? 'Dienstvereinbarung liegt vor.' : 'Vor Inbetriebnahme beteiligen (Mitbestimmung bei technischen Einrichtungen zur Verhaltens- und Leistungskontrolle, LPVG); Dienstvereinbarung mit Zweck, Rollen, Auswertungsverbot und Löschfrist.'}`,
             '**Datenschutz-Folgenabschätzung:** Entwurf im Dokument „Folgenabschätzung“ mit DSFA-Team, DSB und Personalrat prüfen und von der Schulleitung entscheiden lassen.' + (offen.length ? ` Offene Maßnahmen: ${offen.map((x) => x.nr).join(', ')}.` : ''),
             krank(a)
-                ? '**Update:** Die installierte Version bietet noch den Grund „Krank“ an (Gesundheitsdatum, schulweit für Leitungsrollen sichtbar, in den E-Mails) und lädt Programmteile von unpkg.com (IP-Adresse an Dritte). Auf eine Version nach v1.1.0 aktualisieren; bis dahin „Krank“ per Dienstanweisung untersagen.'
+                ? '**Update:** Die installierte Version bietet noch den Grund „Krank“ an (Gesundheitsdatum, schulweit für Leitungsrollen sichtbar, in den E-Mails) und lädt Programmteile von unpkg.com (IP-Adresse an Dritte). Auf v1.2.0 aktualisieren (dort auch: E-Mails ohne Grund, Protokolle ohne E-Mail-Adressen, automatische Benutzerlöschung, CSRF-Schutz); bis dahin „Krank“ per Dienstanweisung untersagen.'
                 : '**Kollegium informieren:** Krankmeldungen laufen weiter über den Dienstweg, nicht über VertretungsFlow. Ältere Einträge mit „Krank“ (aus v1.1.0) verschwinden mit der automatischen Löschung.',
             '**Datenschutzhinweis für Beschäftigte** veröffentlichen.',
             avs.length ? `**Verträge:** ${DSV.aufzaehlung(avs.map((x) => x.name))} – vor Inbetriebnahme abschließen.` : '',
@@ -474,23 +499,25 @@
             a.zwei_faktor !== 'alle' ? '**Zwei-Faktor-Authentifizierung** in WordPress einrichten, mindestens für Leitungsrollen.' : '',
             a.netzsegment !== 'ja' ? '**Netz:** VertretungsFlow-Port per Firewall auf den WordPress-Server beschränken; Verbindung über HTTPS (Reverse-Proxy).' : '',
             a.mail_tls !== 'ja' ? '**Mailversand** verschlüsselt einrichten (SMTP-Port 465 oder 587).' : '',
-            !a.log_tage ? '**Log-Rotation** für das Docker-Log einrichten (z. B. `max-size`/`max-file` im Logtreiber); die Protokolle enthalten Namen und E-Mail-Adressen.' : '',
-            a.benutzer_bereinigung !== 'ja' ? '**Benutzerkonten** ausgeschiedener Lehrkräfte regelmäßig löschen; VertretungsFlow tut das nicht selbst.' : '',
+            !a.log_tage ? '**Log-Rotation** für das Docker-Log einrichten (z. B. `max-size`/`max-file` im Logtreiber)' + (alt(a) ? '; die Protokolle enthalten Namen und E-Mail-Adressen.' : '.') : '',
+            benutzerGeloescht(a) ? '' : '**Benutzerkonten** ausgeschiedener Lehrkräfte regelmäßig löschen; VertretungsFlow tut das bis v1.1.0 nicht selbst.',
+            a.abteilungsleitung_rolle !== 'nein' ? '**Abteilungsleitungen** sehen alle Abwesenheiten der Schule. Das ist so gewollt (abteilungsübergreifende Koordination); im Kollegium und gegenüber dem Personalrat offenlegen.' : '',
         ].filter(Boolean);
-        const software = [
-            'Leitungsrollen sehen alle Abwesenheiten der Schule: Sicht der Abteilungsleitung auf die eigene Abteilung beschränken.',
-            'Der Grund (z. B. „Privat“) steht in den Benachrichtigungs-Mails: nur Link verschicken oder Grund weglassen.',
-            'Hinweis an Freitext- und Upload-Feldern: keine Gesundheitsangaben, keine Atteste.',
-            'Protokolle enthalten E-Mail-Adressen, Betreffzeilen mit Namen und Dateinamen von Anhängen: reduzieren.',
-            'Benutzerdatensätze werden nie gelöscht: Abgleich mit WordPress oder Löschfunktion.',
-            'Mögliche CSRF-Schwäche im WordPress-Proxy (Cookie-Authentifizierung für die Proxy-Routen) prüfen.',
-            'Ungenutzte Tabelle „notifications“ entfernen.',
+        const software = alt(a) ? [
+            'Grund „Krank“ (Gesundheitsdatum) und Laden von unpkg.com (in v1.2.0 behoben).',
+            'Der Grund (z. B. „Privat“) steht in den Benachrichtigungs-Mails (in v1.2.0 behoben).',
+            'Kein Hinweis an Freitext- und Upload-Feldern gegen Gesundheitsangaben (in v1.2.0 behoben).',
+            'Protokolle enthalten E-Mail-Adressen, Betreffzeilen mit Namen und Dateinamen von Anhängen (in v1.2.0 behoben).',
+            'Benutzerdatensätze werden nie gelöscht (in v1.2.0: automatisch nach Inaktivität).',
+            'CSRF-Schwäche im WordPress-Proxy: Cookie-Anmeldung ohne REST-Nonce (in v1.2.0 behoben).',
+        ] : [
+            'Keine offenen Befunde aus dem Datenschutz-Audit. Die schulweite Sicht der Abteilungsleitungen ist eine dokumentierte Entscheidung (docs/DATENSCHUTZ.md im Repository); eine Beschränkung auf Abteilungen wäre ein neues, konfigurierbares Feature.',
         ];
         return [
             ...DSV.kopf('Prüfliste Datenschutz', 'VertretungsFlow – offene Punkte vor Inbetriebnahme', a),
             { t: 'ul', items: punkte },
-            { t: 'h2', text: `Hinweise zur Software (${VERSION})` },
-            { t: 'p', text: 'Diese Punkte kann die Schule nicht selbst beheben; sie betreffen die Entwicklung von VertretungsFlow:' },
+            { t: 'h2', text: `Hinweise zur Software (VertretungsFlow ${version(a)})` },
+            { t: 'p', text: alt(a) ? 'Diese Punkte kann die Schule nicht selbst beheben; sie betreffen die Entwicklung von VertretungsFlow:' : 'Stand der Entwicklung von VertretungsFlow:' },
             { t: 'ul', items: software },
         ];
     }

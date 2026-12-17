@@ -57,7 +57,7 @@ test('Gut abgesicherter Betrieb: kein hohes Restrisiko, Inbetriebnahme nach Info
     assert.doesNotMatch(t, /Auch mit den Maßnahmen bleibt ein hohes Risiko/);
 });
 
-test('Alte Version mit „Krank“ und schulweiter Sicht bleibt ohne Software-Änderung hoch', () => {
+test('v1.1.0 mit „Krank“ und schulweiter Sicht bleibt bis zum Update hoch', () => {
     const r = vf.risiken({ vf_version: 'alt' });
     const sicht = r.find((x) => /Einsicht ohne Zuständigkeit/.test(x.ereignis));
     assert.equal(sicht.schwere, 4);
@@ -100,4 +100,40 @@ test('Alle Dokumente lassen sich als DOCX erzeugen', () => {
 test('Alte Version mit „Krank“: Update steht in der Prüfliste', () => {
     assert.match(text({ ...SICHER, vf_version: 'alt' }, 'pruefliste'), /\*\*Update:\*\*|Update:/);
     assert.doesNotMatch(text(SICHER, 'pruefliste'), /Update:/);
+});
+
+test('v1.2.0: Mails ohne Grund, v1.1.0 mit Grund', () => {
+    assert.match(text(SICHER, 'art13'), /Zeitraum und einem Link \(ohne Grund\)/);
+    assert.match(text({ ...SICHER, vf_version: 'alt' }, 'art13'), /Namen, dem Grund und dem Zeitraum/);
+    assert.ok(vf.risiken(SICHER).some((r) => /^Name und Zeitraum/.test(r.ereignis) && r.r1 === 1));
+});
+
+test('v1.2.0: Benutzer werden automatisch gelöscht, Frage nur für v1.1.0', () => {
+    const a = { ...SICHER, benutzer_bereinigung: 'nein' };
+    assert.match(text(a, 'vvt'), /Benutzerdaten:\*\* Automatisch 90 Tage nach der letzten Anmeldung|Automatisch 90 Tage nach der letzten Anmeldung/);
+    assert.doesNotMatch(text(a, 'pruefliste'), /Benutzerkonten/);
+    assert.match(text({ ...a, vf_version: 'alt' }, 'pruefliste'), /Benutzerkonten/);
+    const frage = vf.fragen.flatMap((g) => g.fragen).find((f) => f.id === 'benutzer_bereinigung');
+    assert.equal(frage.wenn({ vf_version: 'aktuell' }), false);
+});
+
+test('Schulweite Sicht der Abteilungsleitungen ist begründet, kein Software-Mangel', () => {
+    const a = { ...SICHER, abteilungsleitung_rolle: 'ja' };
+    const sicht = vf.risiken(a).find((x) => /Einsicht ohne Zuständigkeit/.test(x.ereignis));
+    assert.match(sicht.massnahmen.join(), /mehreren Abteilungen/);
+    assert.doesNotMatch(sicht.offen.join(), /Software/);
+    assert.match(text(a, 'pruefliste'), /Keine offenen Befunde/);
+    assert.match(text(a, 'art13'), /bewusst schulweit, da viele Lehrkräfte in mehreren Abteilungen unterrichten/);
+});
+
+test('v1.2.0: Protokolle nur mit Benutzer-ID, CSRF-Schutz in den TOM', () => {
+    assert.match(text(SICHER, 'tom'), /nur als Benutzer-ID/);
+    assert.match(text(SICHER, 'tom'), /REST-Nonce/);
+    assert.doesNotMatch(text({ ...SICHER, vf_version: 'alt' }, 'tom'), /REST-Nonce/);
+});
+
+test('Softwarehinweise: v1.1.0 listet die in v1.2.0 behobenen Befunde', () => {
+    const t = text({ ...SICHER, vf_version: 'alt' }, 'pruefliste');
+    assert.match(t, /VertretungsFlow v1\.1\.0/);
+    assert.equal((t.match(/in v1\.2\.0 behoben/g) || []).length, 5);
 });
